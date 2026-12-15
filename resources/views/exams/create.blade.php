@@ -122,12 +122,26 @@
                     </div>
 
 
-                    <button type="submit"
-                            class="bg-blue-600 text-white px-6 py-3 rounded-lg">
+                 <button type="submit"
+    style="
+        background: linear-gradient(135deg, #111827, #000000);
+        color: #ffffff;
+        padding: 13px 28px;
+        border: 1px solid #333;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        transition: all 0.3s ease;
+    "
+    onmouseover="this.style.background='linear-gradient(135deg, #333, #111)'; this.style.transform='translateY(-2px)'"
+    onmouseout="this.style.background='linear-gradient(135deg, #111827, #000000)'; this.style.transform='translateY(0)'">
 
-                        Save Examination
+    Save Examination
 
-                    </button>
+</button>
 
 
                     <a href="{{ route('exams.index') }}"

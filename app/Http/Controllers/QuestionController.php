@@ -81,6 +81,8 @@ class QuestionController extends Controller
     {
         $this->authorizeQuestion($exam, $question);
 
+        
+
         return view('questions.edit', compact(
             'exam',
             'question'
@@ -100,6 +102,14 @@ class QuestionController extends Controller
         Question $question
     ) {
         $this->authorizeQuestion($exam, $question);
+
+        if ($exam->submissions()->exists()) {
+
+    return back()->withErrors([
+        'question' => 'Questions cannot be edited after students have submitted this examination.'
+    ]);
+
+}
 
         $validated = $request->validate([
 
@@ -128,6 +138,14 @@ class QuestionController extends Controller
     public function destroy(Exam $exam, Question $question)
     {
         $this->authorizeQuestion($exam, $question);
+
+        if ($exam->submissions()->exists()) {
+
+    return back()->withErrors([
+        'question' => 'Questions cannot be deleted after students have submitted this examination.'
+    ]);
+
+}
 
         $question->delete();
 

@@ -99,6 +99,23 @@ class PublicExamController extends Controller
                 ]);
         }
 
+        // Do not allow students to enter an exam without questions.
+
+if (!$exam->questions()->exists()) {
+
+    return back()
+        ->withInput(
+            $request->only(
+                'student_name',
+                'student_roll'
+            )
+        )
+        ->withErrors([
+            'exam_code' => 'This examination does not have any questions yet.'
+        ]);
+
+}
+
 
         // Check examination time.
 

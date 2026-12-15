@@ -43,6 +43,24 @@
 
 </a>
 
+
+    <a href="{{ route('teacher.results.index') }}"
+   class="inline-flex items-center gap-3 px-7 py-3.5
+          bg-gradient-to-r from-cyan-300 to-blue-400
+          text-black font-semibold rounded-xl
+          shadow-lg shadow-blue-500/20
+          border border-white/40
+          hover:from-cyan-200 hover:to-blue-300
+          hover:shadow-xl hover:shadow-blue-500/30
+          hover:-translate-y-1
+          active:scale-95
+          transition-all duration-300">
+
+    <span>View Results</span>
+    <span class="text-lg">→</span>
+
+</a>
+
             </div>
 
 

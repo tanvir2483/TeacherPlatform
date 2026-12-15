@@ -6,11 +6,37 @@ use App\Http\Controllers\TeacherDashboardController;
 use App\Http\Controllers\ExamController;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\PublicExamController;
+use App\Http\Controllers\StudentExamController;
+use App\Http\Controllers\TeacherResultController;
+use App\Http\Controllers\PublicSearchController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PublicSearchController::class, 'index'])
+    ->name('home');
 
+Route::get('/search', [PublicSearchController::class, 'search'])
+    ->name('public.search');
+
+/*
+|--------------------------------------------------------------------------
+| Student Examination Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/t/{teacher_slug}/completed', [
+    StudentExamController::class,
+    'completed'
+])->name('student.exam.completed');
+
+Route::get('/t/{teacher_slug}/exam', [
+    StudentExamController::class,
+    'show'
+])->name('student.exam.show');
+
+
+Route::post('/t/{teacher_slug}/exam/submit', [
+    StudentExamController::class,
+    'submit'
+])->name('student.exam.submit');
 /*
 |--------------------------------------------------------------------------
 | Public Teacher Examination Portal
@@ -46,6 +72,21 @@ Route::middleware('auth')->group(function () {
 */
 
 Route::middleware(['auth'])->group(function () {
+
+
+
+Route::get('/teacher/results', [TeacherResultController::class, 'index'])
+    ->name('teacher.results.index');
+
+Route::get('/teacher/exams/{examId}/results', [TeacherResultController::class, 'examResults'])
+    ->name('exams.results');
+
+Route::get('/teacher/exams/{examId}/results/{submissionId}', [TeacherResultController::class, 'show'])
+    ->name('teacher.results.show');
+
+Route::get('/teacher/exams/{examId}/results/{submissionId}/pdf', [TeacherResultController::class, 'downloadPdf'])
+    ->name('teacher.results.pdf');
+
 
     Route::get('/exams', [ExamController::class, 'index'])
         ->name('exams.index');
