@@ -454,6 +454,35 @@
                 font-size: 14px;
             }
         }
+
+        .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-right a {
+    color: #9fb1c9;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.nav-right a:hover {
+    color: #55c4ff;
+}
+
+@media(max-width:600px) {
+    .nav-right {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .nav-right a {
+        font-size: 11px;
+    }
+}
     </style>
 </head>
 
@@ -463,21 +492,41 @@
 
     <!-- NAVBAR -->
 
-    <nav class="navbar">
+ 
+<nav class="navbar">
 
-        <a href="{{ route('home') }}" class="brand">
+    <a href="{{ route('home') }}" class="brand">
 
-            <div class="brand-icon">T</div>
+        <div class="brand-icon">T</div>
 
-            <span>Teacher Assistant</span>
+        <span>Teacher Assistant</span>
 
+    </a>
+
+    <div class="nav-right">
+
+        <a href="{{ route('public.teachers') }}">
+            All Teachers
         </a>
 
-        <div class="nav-right">
-            Student Portal
-        </div>
+        <a href="{{ route('public.exams') }}">
+            All Exams
+        </a>
 
-    </nav>
+        @auth
+            <a href="{{ route('exams.index') }}">
+                Teacher Dashboard
+            </a>
+        @else
+            <a href="{{ route('login') }}">
+                Teacher Login
+            </a>
+        @endauth
+
+    </div>
+
+</nav>
+
 
 
     <!-- MAIN CONTENT -->

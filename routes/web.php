@@ -9,12 +9,29 @@ use App\Http\Controllers\PublicExamController;
 use App\Http\Controllers\StudentExamController;
 use App\Http\Controllers\TeacherResultController;
 use App\Http\Controllers\PublicSearchController;
+use App\Http\Controllers\PublicDirectoryController;
 
 Route::get('/', [PublicSearchController::class, 'index'])
     ->name('home');
 
 Route::get('/search', [PublicSearchController::class, 'search'])
     ->name('public.search');
+
+
+
+// Public directory pages
+
+Route::get('/teachers', [PublicDirectoryController::class, 'teachers'])
+    ->name('public.teachers');
+
+Route::get('/teachers/{teacher_slug}/exams', [
+    PublicDirectoryController::class,
+    'teacherExams'
+])->name('public.teacher.exams');
+
+Route::get('/all-exams', [PublicDirectoryController::class, 'exams'])
+    ->name('public.exams');
+
 
 /*
 |--------------------------------------------------------------------------
@@ -74,6 +91,18 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth'])->group(function () {
 
 
+Route::post(
+    '/teacher/exams/{examId}/results/auto-grade-all',
+    [TeacherResultController::class, 'autoGradeAll']
+)->name('teacher.results.auto-grade-all');
+
+
+Route::get(
+    '/teacher/exams/{examId}/results/combined-pdf',
+    [TeacherResultController::class, 'downloadCombinedPdf']
+)->name('teacher.results.combined-pdf');
+
+
 
 Route::get('/teacher/results', [TeacherResultController::class, 'index'])
     ->name('teacher.results.index');
@@ -86,6 +115,19 @@ Route::get('/teacher/exams/{examId}/results/{submissionId}', [TeacherResultContr
 
 Route::get('/teacher/exams/{examId}/results/{submissionId}/pdf', [TeacherResultController::class, 'downloadPdf'])
     ->name('teacher.results.pdf');
+
+
+    // Run Python Auto Grade for one student's submission.
+Route::post(
+    '/teacher/exams/{examId}/results/{submissionId}/auto-grade',
+    [TeacherResultController::class, 'autoGrade']
+)->name('teacher.results.auto-grade');
+
+// Save the teacher's final marks.
+Route::post(
+    '/teacher/exams/{examId}/results/{submissionId}/grade',
+    [TeacherResultController::class, 'saveGrades']
+)->name('teacher.results.grade');
 
 
     Route::get('/exams', [ExamController::class, 'index'])
@@ -142,6 +184,8 @@ Route::get('/teacher/exams/{examId}/results/{submissionId}/pdf', [TeacherResultC
                 ->name('destroy');
 
         });
+
+        
 
 });
 

@@ -36,14 +36,16 @@ return [
     ],
 
 
-    'python' => [
-
+   
+'python' => [
     'binary' => env(
         'PYTHON_EXECUTABLE',
-        PHP_OS_FAMILY === 'Windows'
-            ? base_path('.venv/Scripts/python.exe')
-            : base_path('.venv/bin/python')
+        base_path(
+            PHP_OS_FAMILY === 'Windows'
+                ? '.venv/Scripts/python.exe'
+                : '.venv/bin/python'
+        )
     ),
-
 ],
+
 ];

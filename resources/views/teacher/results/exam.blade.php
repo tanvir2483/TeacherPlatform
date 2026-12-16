@@ -1,10 +1,235 @@
-<x-app-layout>
+<x-app2-layout>
+
+
+<style>
+/* =========================================
+   EXAMINATION RESULTS - THEME INDEPENDENT
+   No color or background overrides
+========================================= */
+
+/* Main content spacing */
+.max-w-7xl {
+    width: 100%;
+}
+
+/* Exam information card */
+.max-w-7xl > .bg-white:first-child {
+    border-radius: 16px !important;
+    padding: 28px !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+
+/* Exam title */
+h3 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    line-height: 1.4;
+}
+
+/* Exam information spacing */
+.text-gray-600 {
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+/* Table container */
+.overflow-x-auto {
+    border-radius: 14px;
+}
+
+/* Table layout */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Table headings */
+thead th {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+    padding: 18px 22px !important;
+    white-space: nowrap;
+}
+
+/* Table cells */
+tbody td {
+    padding: 18px 22px !important;
+    vertical-align: middle;
+}
+
+/* Table row animation */
+tbody tr {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+tbody tr:hover {
+    transform: translateY(-1px);
+}
+
+/* Student name */
+tbody td:first-child {
+    font-weight: 700;
+}
+
+/* Obtained marks */
+tbody td.font-semibold {
+    font-weight: 800;
+    font-size: 15px;
+}
+
+/* =========================================
+   AUTO GRADE ALL BUTTON
+========================================= */
+
+button[type="submit"] {
+    border-radius: 11px !important;
+    padding: 13px 25px !important;
+    font-weight: 800 !important;
+    letter-spacing: .3px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   DOWNLOAD BUTTONS
+========================================= */
+
+a[href*="combined-pdf"],
+a[href*="/pdf"] {
+    border-radius: 10px !important;
+    font-weight: 800 !important;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+a[href*="combined-pdf"]:hover,
+a[href*="/pdf"]:hover {
+    transform: translateY(-2px);
+}
+
+a[href*="combined-pdf"]:active,
+a[href*="/pdf"]:active {
+    transform: translateY(0);
+}
+
+/* View details link */
+a[href*="/results/"]:not([href*="/pdf"]):not([href*="combined-pdf"]) {
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity .2s ease;
+}
+
+a[href*="/results/"]:not([href*="/pdf"]):not([href*="combined-pdf"]):hover {
+    opacity: .75;
+}
+
+/* =========================================
+   ALERT MESSAGES
+========================================= */
+
+.text-green-300,
+.text-red-300 {
+    border-radius: 12px;
+    padding: 15px 18px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+nav[role="navigation"] a,
+nav[role="navigation"] span {
+    border-radius: 7px;
+    transition: opacity .2s ease;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .max-w-7xl {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .max-w-7xl > .bg-white:first-child {
+        padding: 20px !important;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 14px !important;
+    }
+
+    button[type="submit"],
+    a[href*="combined-pdf"] {
+        text-align: center;
+    }
+
+    tbody td {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    h3 {
+        font-size: 18px;
+    }
+
+    .max-w-7xl > .bg-white:first-child {
+        padding: 16px !important;
+    }
+
+    thead th,
+    tbody td {
+        padding: 12px !important;
+        font-size: 12px;
+    }
+}
+</style>
+
+
 
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             Examination Results
         </h2>
     </x-slot>
+    <br>
+    <br>
+
+
+    @if(session('success'))
+    <div class="mb-5 p-4 rounded-xl text-green-300 text-center"
+         style="background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.3);">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if(session('error'))
+    <div class="mb-5 p-4 rounded-xl text-red-300 text-center"
+         style="background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.3);">
+        {{ session('error') }}
+    </div>
+@endif
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -26,6 +251,54 @@
                 <p class="text-gray-600">
                     Total Submissions: {{ $submissions->total() }}
                 </p>
+
+
+                <br>
+                <br>
+
+
+
+<form
+    action="{{ route('teacher.results.auto-grade-all', $exam->id) }}"
+    method="POST"
+    class="inline-block mt-5"
+   
+>
+    @csrf
+
+    <button
+        type="submit"
+        class="inline-block px-6 py-3 rounded-lg text-white font-bold"
+        style="
+            background:linear-gradient(135deg,#7c3aed,#5425b5);
+            box-shadow:0 4px 15px rgba(124,58,237,.3);
+            border:none;
+            cursor:pointer;
+        "
+    >
+        Auto Grade All
+    </button>
+</form>
+
+<br>
+<br>
+
+
+                <div class="mt-5">
+
+    <a
+        href="{{ route('teacher.results.combined-pdf', $exam->id) }}"
+        class="inline-block px-6 py-3 rounded-lg text-white font-bold"
+        style="
+            background: linear-gradient(135deg, #087cff, #0055c9);
+            box-shadow: 0 4px 15px rgba(0, 120, 255, 0.25);
+            text-decoration: none;
+        "
+    >
+        Download Combined Result
+    </a>
+
+</div>
 
             </div>
 
@@ -64,6 +337,8 @@
                                         Action
                                     </th>
 
+                                    
+
                                 </tr>
                             </thead>
 
@@ -93,16 +368,37 @@
                                             {{ $submission->submitted_at }}
                                         </td>
 
-                                        <td class="px-6 py-4">
+                                      
+<td class="px-6 py-4">
 
-                                            <a
-                                                href="{{ route('teacher.results.show', [$exam->id, $submission->id]) }}"
-                                                class="text-blue-600 hover:text-blue-800 font-semibold"
-                                            >
-                                                View Details
-                                            </a>
+    <div class="flex flex-row items-center gap-3 whitespace-nowrap">
 
-                                        </td>
+        <a
+            href="{{ route('teacher.results.show', [$exam->id, $submission->id]) }}"
+            class="text-blue-600 hover:text-blue-800 font-semibold"
+        >
+            View Details
+        </a>
+
+        <a
+            href="{{ route('teacher.results.pdf', [
+                'examId' => $exam->id,
+                'submissionId' => $submission->id
+            ]) }}"
+            class="inline-block px-4 py-2 rounded-lg text-white font-semibold text-center"
+            style="
+                background: linear-gradient(135deg, #087cff, #0055c9);
+                box-shadow: 0 4px 15px rgba(0, 120, 255, 0.25);
+                text-decoration: none;
+            "
+        >
+            Download PDF
+        </a>
+
+    </div>
+
+</td>
+
 
                                     </tr>
 
@@ -140,4 +436,4 @@
         </div>
     </div>
 
-</x-app-layout>
+</x-app2-layout>

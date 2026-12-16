@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app2-layout>
 
     <x-slot name="header">
         <div style="
@@ -472,4 +472,4 @@
 
     </div>
 
-</x-app-layout>
+</x-app2-layout>

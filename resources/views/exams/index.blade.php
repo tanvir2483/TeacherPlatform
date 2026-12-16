@@ -1,4 +1,4 @@
- <x-app-layout>
+ <x-app2-layout>
 
     <x-slot name="header">
         <div style="
@@ -403,4 +403,285 @@
 
     </div>
 
-</x-app-layout>
+
+
+<style>
+/* ==========================================
+   MY EXAMINATIONS
+   THEME-INDEPENDENT ENHANCEMENTS
+   No color/background overrides
+========================================== */
+
+/* Main content width and spacing */
+.max-w-7xl {
+    width: 100%;
+}
+
+/* Main page heading */
+.max-w-7xl > .flex:first-child {
+    align-items: center;
+}
+
+.max-w-7xl h1 {
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+.max-w-7xl h2 {
+    line-height: 1.4;
+}
+
+/* Exam cards */
+.max-w-7xl > div[style*="backdrop-filter"] {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.max-w-7xl > div[style*="backdrop-filter"]:hover {
+    transform: translateY(-3px);
+}
+
+/* Exam name */
+.max-w-7xl h2[style*="font-size: 22px"] {
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* Exam information labels */
+.max-w-7xl p[style*="text-transform: uppercase"] {
+    letter-spacing: 1.2px;
+    line-height: 1.5;
+}
+
+/* Exam information values */
+.max-w-7xl p[style*="margin-top: 5px"] {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Status badges */
+.max-w-7xl span[style*="border-radius: 30px"] {
+    min-height: 32px;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+/* Action buttons */
+.max-w-7xl a[style*="border-radius: 10px"],
+.max-w-7xl button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        transform .2s ease,
+        filter .2s ease,
+        box-shadow .2s ease;
+}
+
+/* Button hover movement */
+.max-w-7xl a[style*="border-radius: 10px"]:hover,
+.max-w-7xl button[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+
+/* Button active effect */
+.max-w-7xl a[style*="border-radius: 10px"]:active,
+.max-w-7xl button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Forms inside action section */
+.max-w-7xl .flex form {
+    margin: 0;
+}
+
+/* Create exam button */
+.max-w-7xl a[href*="exams.create"] {
+    min-height: 48px;
+    white-space: nowrap;
+}
+
+/* Success message */
+.max-w-7xl > div[style*="backdrop-filter"] span {
+    line-height: 1.7;
+}
+
+/* Empty state */
+.max-w-7xl > div[style*="text-align: center"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Keyboard accessibility */
+.max-w-7xl a:focus-visible,
+.max-w-7xl button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   TABLET AND MOBILE
+========================================== */
+
+@media (max-width: 1024px) {
+
+    .max-w-7xl > div[style*="backdrop-filter"] {
+        padding: 23px !important;
+    }
+
+    .max-w-7xl .flex.flex-wrap {
+        justify-content: flex-start;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    /* Main page spacing */
+    .max-w-7xl {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    /* Page heading */
+    .max-w-7xl h1 {
+        font-size: 25px !important;
+    }
+
+    /* Exam cards */
+    .max-w-7xl > div[style*="backdrop-filter"] {
+        padding: 20px !important;
+        border-radius: 15px !important;
+        margin-bottom: 18px !important;
+    }
+
+    /* Exam title */
+    .max-w-7xl h2[style*="font-size: 22px"] {
+        font-size: 20px !important;
+    }
+
+    /* Action buttons */
+    .max-w-7xl .flex.flex-wrap {
+        gap: 10px;
+    }
+
+    .max-w-7xl a[style*="border-radius: 10px"],
+    .max-w-7xl button[type="submit"] {
+        padding: 10px 14px !important;
+        font-size: 12px !important;
+    }
+
+    /* Main create button */
+    .max-w-7xl a[href*="exams.create"] {
+        padding: 12px 19px !important;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    /* Page heading */
+    .max-w-7xl h1 {
+        font-size: 22px !important;
+    }
+
+    .max-w-7xl p {
+        overflow-wrap: anywhere;
+    }
+
+    /* Exam information grid */
+    .max-w-7xl .grid {
+        row-gap: 17px;
+    }
+
+    /* Action buttons */
+    .max-w-7xl .flex.flex-wrap {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .max-w-7xl .flex.flex-wrap > a,
+    .max-w-7xl .flex.flex-wrap > form {
+        width: 100%;
+    }
+
+    .max-w-7xl .flex.flex-wrap > form button,
+    .max-w-7xl .flex.flex-wrap > a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Empty state */
+    .max-w-7xl > div[style*="text-align: center"] {
+        padding: 45px 18px !important;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .max-w-7xl * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* FIX: ACTION BUTTONS STRETCHING VERTICALLY */
+
+.max-w-7xl .flex.flex-wrap {
+    align-items: flex-start !important;
+    align-content: flex-start !important;
+}
+
+.max-w-7xl .flex.flex-wrap > a,
+.max-w-7xl .flex.flex-wrap > form {
+    flex: 0 0 auto !important;
+    align-self: flex-start !important;
+    height: auto !important;
+}
+
+.max-w-7xl .flex.flex-wrap > form {
+    display: block !important;
+    margin: 0 !important;
+}
+
+.max-w-7xl .flex.flex-wrap > form button {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 11px 17px !important;
+    line-height: 1.4 !important;
+    align-self: flex-start !important;
+}
+
+.max-w-7xl .flex.flex-wrap > a {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 11px 17px !important;
+    line-height: 1.4 !important;
+}
+
+@media (max-width: 480px) {
+    .max-w-7xl .flex.flex-wrap {
+        display: flex !important;
+        align-items: flex-start !important;
+    }
+
+    .max-w-7xl .flex.flex-wrap > a,
+    .max-w-7xl .flex.flex-wrap > form {
+        width: auto !important;
+    }
+}
+
+</style>
+
+</x-app2-layout>
