@@ -9,7 +9,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-// use Symfony\Component\Process\Process;
+use Symfony\Component\Process\Process;
 
 use Throwable;
 
@@ -77,19 +77,20 @@ class TeacherResultController extends Controller
  *
  * It returns suggestions only. Nothing is saved here.
  */
+
 public function autoGrade($examId, $submissionId)
 {
-    // Confirm that this exam belongs to the logged-in teacher.
     $exam = auth()->user()
         ->exams()
         ->findOrFail($examId);
 
-    // Confirm that this submission belongs to this exam.
     $submission = $exam->submissions()
         ->with('studentAnswers.question')
         ->findOrFail($submissionId);
 
-    $answers = $submission->studentAnswers;
+    $answers = $submission->studentAnswers
+        ->filter(fn ($answer) => $answer->question !== null)
+        ->values();
 
     if ($answers->isEmpty()) {
         return response()->json([
@@ -97,57 +98,32 @@ public function autoGrade($examId, $submissionId)
         ], 422);
     }
 
-    $suggestions = [];
-
-    foreach ($answers as $answer) {
-
-        if (!$answer->question) {
-            continue;
-        }
-
-        $teacherAnswer = $answer->question->teacher_answer ?? '';
-        $studentAnswer = $answer->student_answer ?? '';
-
-        // Calculate similarity using PHP instead of Python.
-        $matchPercent = $this->calculateTextSimilarity(
-            $teacherAnswer,
-            $studentAnswer
-        );
-
-        $maximumMarks = (float) $answer->question->marks;
-
-        $suggestedMarks = round(
-            ($matchPercent / 100) * $maximumMarks,
-            2
-        );
-
-        $suggestions[$answer->question_id] = [
-            'match_percent' => $matchPercent,
-            'obtained_marks' => $suggestedMarks,
-            'maximum_marks' => $maximumMarks,
+    $items = $answers->map(function ($answer) {
+        return [
+            'answer_id' => $answer->id,
+            'question_id' => $answer->question_id,
+            'teacher_answer' => $answer->question->teacher_answer ?? '',
+            'student_answer' => $answer->student_answer ?? '',
+            'maximum_marks' => (float) $answer->question->marks,
         ];
-    }
+    })->all();
 
-    return response()->json([
-        'message' => 'Automatic text similarity calculation completed. Review the suggested marks before saving.',
-        'suggestions' => $suggestions,
-    ]);
+    return $this->streamGrading($items, false);
 }
-
 
 
 /**
  * Automatically grade every student submission for one exam
  * and save the suggested marks directly to the database.
  */
+
+
 public function autoGradeAll($examId)
 {
-    // Verify that the exam belongs to the logged-in teacher.
     $exam = auth()->user()
         ->exams()
         ->findOrFail($examId);
 
-    // Retrieve ALL submissions, not just the current pagination page.
     $submissions = $exam->submissions()
         ->with('studentAnswers.question')
         ->get();
@@ -158,72 +134,382 @@ public function autoGradeAll($examId)
             ->with('error', 'There are no student submissions to grade.');
     }
 
-    $processedStudents = 0;
-    $processedAnswers = 0;
+    $items = [];
 
-    // Save all marks together. If an error occurs, the transaction rolls back.
-    DB::transaction(function () use (
-        $submissions,
-        &$processedStudents,
-        &$processedAnswers
-    ) {
-        foreach ($submissions as $submission) {
-
-            $totalObtainedMarks = 0;
-
-            foreach ($submission->studentAnswers as $answer) {
-
-                // Skip answers whose related question no longer exists.
-                if (!$answer->question) {
-                    continue;
-                }
-
-                $teacherAnswer = $answer->question->teacher_answer ?? '';
-                $studentAnswer = $answer->student_answer ?? '';
-
-                // Calculate similarity using the existing PHP helper.
-                $matchPercent = $this->calculateTextSimilarity(
-                    $teacherAnswer,
-                    $studentAnswer
-                );
-
-                $maximumMarks = (float) $answer->question->marks;
-
-                $suggestedMarks = round(
-                    ($matchPercent / 100) * $maximumMarks,
-                    2
-                );
-
-                // Save the suggested marks and similarity percentage.
-                $answer->match_percent = $matchPercent;
-                $answer->obtained_marks = $suggestedMarks;
-                $answer->save();
-
-                $totalObtainedMarks += $suggestedMarks;
-
-                $processedAnswers++;
+    foreach ($submissions as $submission) {
+        foreach ($submission->studentAnswers as $answer) {
+            if (!$answer->question) {
+                continue;
             }
 
-            // Update this student's total obtained marks.
-            $submission->obtained_marks = round(
-                $totalObtainedMarks,
+            $items[] = [
+                'answer_id' => $answer->id,
+                'question_id' => $answer->question_id,
+                'submission_id' => $submission->id,
+                'teacher_answer' => $answer->question->teacher_answer ?? '',
+                'student_answer' => $answer->student_answer ?? '',
+                'maximum_marks' => (float) $answer->question->marks,
+            ];
+        }
+    }
+
+   
+
+    return $this->streamGrading(
+    $items,
+    true,
+    $submissions->pluck('id')->map(fn ($id) => (int) $id)->all()
+);
+}
+
+
+
+
+/**
+ * Stream Python grading progress directly to the browser.
+ * If Python fails, calculate every answer using the PHP fallback.
+ *
+ * No database changes are made for individual Auto Grade suggestions.
+ * Auto Grade All saves results only after all calculations succeed.
+ */
+private function streamGrading(
+    array $items,
+    bool $saveAll,
+    array $submissionIds = []
+)
+{
+    return response()->stream(function () use (
+    $items,
+    $saveAll,
+    $submissionIds
+) {
+
+        @set_time_limit(0);
+        ignore_user_abort(true);
+
+        $send = function (array $data) {
+            echo json_encode($data, JSON_UNESCAPED_UNICODE) . "\n";
+
+            if (ob_get_level() > 0) {
+                @ob_flush();
+            }
+
+            flush();
+        };
+
+        $total = count($items);
+        $scores = [];
+        $usedFallback = false;
+
+        $send([
+            'type' => 'progress',
+            'completed' => 0,
+            'total' => $total,
+            'percent' => 0,
+            'message' => 'Starting local Python model...',
+        ]);
+
+        try {
+            $python = config('services.python.binary');
+            $script = base_path('python/check_answer.py');
+
+            if (!$python || !is_file($python)) {
+                throw new \RuntimeException(
+                    'Configured Python interpreter was not found: ' . $python
+                );
+            }
+
+            if (!is_file($script)) {
+                throw new \RuntimeException(
+                    'Python grading script was not found.'
+                );
+            }
+
+            $input = array_map(function ($item) {
+                return [
+                    'answer_id' => $item['answer_id'],
+                    'question_id' => $item['question_id'],
+                    'teacher_answer' => $item['teacher_answer'],
+                    'student_answer' => $item['student_answer'],
+                ];
+            }, $items);
+
+            $windowsEnvironment = [];
+
+if (PHP_OS_FAMILY === 'Windows') {
+    $windowsEnvironment = [
+        'SystemRoot' => getenv('SystemRoot') ?: 'C:\\Windows',
+        'WINDIR' => getenv('WINDIR') ?: 'C:\\Windows',
+        'TEMP' => sys_get_temp_dir(),
+        'TMP' => sys_get_temp_dir(),
+    ];
+}
+
+$process = new Process(
+    [$python, $script],
+    base_path(),
+    $windowsEnvironment
+);
+
+            $process->setInput(json_encode([
+                'answers' => $input,
+            ], JSON_UNESCAPED_UNICODE));
+
+            $process->setTimeout(1800);
+
+            $progressBuffer = '';
+            $lastCompleted = 0;
+
+            $process->run(function ($type, $buffer) use (
+                &$progressBuffer,
+                &$lastCompleted,
+                $total,
+                $send
+            ) {
+                if ($type !== Process::ERR) {
+                    return;
+                }
+
+                $progressBuffer .= $buffer;
+
+                if (preg_match_all(
+                    '/PROGRESS:(\d+):(\d+)/',
+                    $progressBuffer,
+                    $matches,
+                    PREG_SET_ORDER
+                )) {
+                    foreach ($matches as $match) {
+                        $completed = (int) $match[1];
+
+                        if ($completed <= $lastCompleted) {
+                            continue;
+                        }
+
+                        $lastCompleted = $completed;
+
+                        $send([
+                            'type' => 'progress',
+                            'completed' => $completed,
+                            'total' => $total,
+                            'percent' => (int) round(
+                                ($completed / max(1, $total)) * 100
+                            ),
+                            'message' => 'Python is grading answers...',
+                        ]);
+                    }
+
+                    // Prevent the buffer from growing indefinitely.
+                    $progressBuffer = substr($progressBuffer, -1000);
+                }
+            });
+
+            if (!$process->isSuccessful()) {
+                throw new \RuntimeException(
+                    trim($process->getErrorOutput()) ?: 'Python grading failed.'
+                );
+            }
+
+            $pythonResult = json_decode(
+                $process->getOutput(),
+                true
+            );
+
+            if (
+                !is_array($pythonResult) ||
+                !isset($pythonResult['results']) ||
+                !is_array($pythonResult['results']) ||
+                count($pythonResult['results']) !== $total
+            ) {
+                throw new \RuntimeException(
+                    'Python returned an incomplete or invalid result.'
+                );
+            }
+
+            foreach ($pythonResult['results'] as $result) {
+                if (
+                    !isset($result['answer_id']) ||
+                    !isset($result['match_percent'])
+                ) {
+                    throw new \RuntimeException(
+                        'Python returned an invalid answer result.'
+                    );
+                }
+
+                $answerId = (int) $result['answer_id'];
+                $matchPercent = (float) $result['match_percent'];
+
+                if (
+                    !array_key_exists(
+                        $answerId,
+                        array_column($items, null, 'answer_id')
+                    ) ||
+                    !is_finite($matchPercent) ||
+                    $matchPercent < 0 ||
+                    $matchPercent > 100
+                ) {
+                    throw new \RuntimeException(
+                        'Python returned an invalid similarity score.'
+                    );
+                }
+
+                $scores[$answerId] = round($matchPercent, 2);
+            }
+
+            if (count($scores) !== $total) {
+                throw new \RuntimeException(
+                    'Python did not return a score for every answer.'
+                );
+            }
+
+        } catch (Throwable $exception) {
+
+
+ \Illuminate\Support\Facades\Log::error(
+        'Python semantic grading failed; using PHP fallback.',
+        [
+            'message' => $exception->getMessage(),
+            'exception' => get_class($exception),
+        ]
+    );
+
+
+
+
+            // Discard every Python result and use PHP for the whole task.
+            $scores = [];
+            $usedFallback = true;
+
+            $send([
+                'type' => 'fallback',
+                'message' => 'Python could not complete grading. Switching to PHP fallback...',
+            ]);
+
+            foreach ($items as $index => $item) {
+                $scores[(int) $item['answer_id']] =
+                    $this->calculateTextSimilarity(
+                        $item['teacher_answer'],
+                        $item['student_answer']
+                    );
+
+                $completed = $index + 1;
+
+                $send([
+                    'type' => 'progress',
+                    'completed' => $completed,
+                    'total' => $total,
+                    'percent' => (int) round(
+                        ($completed / max(1, $total)) * 100
+                    ),
+                    'message' => 'PHP fallback is grading answers...',
+                ]);
+            }
+        }
+
+        // Prepare all marks only after every similarity score is available.
+        $suggestions = [];
+        $submissionTotals = array_fill_keys($submissionIds, 0);
+
+        foreach ($items as $item) {
+            $answerId = (int) $item['answer_id'];
+            $questionId = (int) $item['question_id'];
+
+            $matchPercent = $scores[$answerId];
+            $maximumMarks = (float) $item['maximum_marks'];
+
+            $obtainedMarks = round(
+                ($matchPercent / 100) * $maximumMarks,
                 2
             );
 
-            $submission->save();
+            if ($saveAll) {
+                $submissionId = (int) $item['submission_id'];
 
-            $processedStudents++;
+                if (!isset($submissionTotals[$submissionId])) {
+                    $submissionTotals[$submissionId] = 0;
+                }
+
+                $submissionTotals[$submissionId] += $obtainedMarks;
+            } else {
+                $suggestions[$questionId] = [
+                    'match_percent' => $matchPercent,
+                    'obtained_marks' => $obtainedMarks,
+                    'maximum_marks' => $maximumMarks,
+                ];
+            }
         }
-    });
 
-    return redirect()
-        ->route('exams.results', $exam->id)
-        ->with(
-            'success',
-            "Auto grading completed! {$processedStudents} students and {$processedAnswers} answers processed. You can now review or edit individual marks."
-        );
+        // Save bulk results together, after all answers have been graded.
+        if ($saveAll) {
+            try {
+                DB::transaction(function () use (
+                    $items,
+                    $scores,
+                    $submissionTotals
+                ) {
+                    foreach ($items as $item) {
+                        $answerId = (int) $item['answer_id'];
+
+                        StudentAnswer::where('id', $answerId)->update([
+                            'match_percent' => $scores[$answerId],
+                            'obtained_marks' => round(
+                                ($scores[$answerId] / 100) *
+                                (float) $item['maximum_marks'],
+                                2
+                            ),
+                        ]);
+                    }
+
+                    foreach ($submissionTotals as $submissionId => $totalMarks) {
+                        Submission::where('id', $submissionId)->update([
+                            'obtained_marks' => round($totalMarks, 2),
+                        ]);
+                    }
+                });
+
+            } catch (Throwable $exception) {
+                $send([
+                    'type' => 'error',
+                    'message' => 'Grading results could not be saved. No partial database update was committed.',
+                ]);
+
+                return;
+            }
+
+            $studentCount = count($submissionTotals);
+
+            $send([
+                'type' => 'complete',
+                'mode' => 'all',
+                'processed_students' => $studentCount,
+                'processed_answers' => $total,
+                'used_fallback' => $usedFallback,
+                'message' => $usedFallback
+                    ? 'Grading completed using PHP fallback.'
+                    : 'Python semantic grading completed successfully.',
+                'redirect_url' => route(
+                    'exams.results',
+                    request()->route('examId')
+                ),
+            ]);
+
+        } else {
+            $send([
+                'type' => 'complete',
+                'mode' => 'single',
+                'suggestions' => $suggestions,
+                'used_fallback' => $usedFallback,
+                'message' => $usedFallback
+                    ? 'Suggestions generated using PHP fallback.'
+                    : 'Python semantic grading completed successfully.',
+            ]);
+        }
+
+    }, 200, [
+        'Content-Type' => 'application/x-ndjson; charset=UTF-8',
+        'Cache-Control' => 'no-cache, no-store, must-revalidate',
+        'X-Accel-Buffering' => 'no',
+    ]);
 }
-
 
 /**
  * Calculate word-frequency cosine similarity.

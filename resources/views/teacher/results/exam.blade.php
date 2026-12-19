@@ -204,6 +204,49 @@ nav[role="navigation"] span {
         font-size: 12px;
     }
 }
+
+
+/* Auto Grade All Progress Panel */
+#autoGradeAllProgressPanel {
+    background: rgba(34, 197, 94, 0.07) !important;
+    border: 1px solid rgba(34, 197, 94, 0.25) !important;
+    border-radius: 14px !important;
+}
+
+/* Progress Message */
+#autoGradeAllProgressMessage {
+    color: #d1d5db !important;
+}
+
+/* Percentage */
+#autoGradeAllProgressPercent {
+    color: #86efac !important;
+    font-weight: 800 !important;
+}
+
+/* Progress Track */
+#autoGradeAllProgressPanel .w-full.h-3 {
+    background: #1e293b !important;
+    height: 12px !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+}
+
+/* Green Filled Progress Bar */
+#autoGradeAllProgressBar {
+    background: linear-gradient(
+        90deg,
+        #16a34a,
+        #22c55e,
+        #4ade80
+    ) !important;
+
+    height: 100% !important;
+    border-radius: 999px !important;
+    transition: width 0.3s ease-in-out !important;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.35);
+}
+
 </style>
 
 
@@ -259,10 +302,10 @@ nav[role="navigation"] span {
 
 
 <form
+    id="autoGradeAllForm"
     action="{{ route('teacher.results.auto-grade-all', $exam->id) }}"
     method="POST"
     class="inline-block mt-5"
-   
 >
     @csrf
 
@@ -279,6 +322,46 @@ nav[role="navigation"] span {
         Auto Grade All
     </button>
 </form>
+
+<br>
+<br>
+
+<div id="autoGradeAllProgressPanel"
+     class="hidden mt-5 p-5 rounded-xl"
+     style="
+        background:rgba(124,58,237,.08);
+        border:1px solid rgba(124,58,237,.25);
+     ">
+
+    <div class="flex justify-between items-center gap-3 mb-3">
+
+        <span id="autoGradeAllProgressMessage"
+              class="text-sm text-gray-300">
+            Preparing grading...
+        </span>
+
+        <span id="autoGradeAllProgressPercent"
+              class="font-bold text-purple-300">
+            0%
+        </span>
+
+    </div>
+
+    <div class="w-full h-3 rounded-full overflow-hidden"
+         style="background:#1e293b;">
+
+        <div id="autoGradeAllProgressBar"
+             class="h-full rounded-full"
+             style="
+                width:0%;
+                background:linear-gradient(90deg,#7c3aed,#c084fc);
+                transition:width .2s ease;
+             ">
+        </div>
+
+    </div>
+
+</div>
 
 <br>
 <br>
@@ -436,4 +519,171 @@ nav[role="navigation"] span {
         </div>
     </div>
 
+
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const form = document.getElementById('autoGradeAllForm');
+
+    const panel = document.getElementById('autoGradeAllProgressPanel');
+    const bar = document.getElementById('autoGradeAllProgressBar');
+    const percent = document.getElementById('autoGradeAllProgressPercent');
+    const message = document.getElementById('autoGradeAllProgressMessage');
+
+    if (!form) {
+        return;
+    }
+
+    async function readStream(response, onEvent) {
+
+        if (!response.ok) {
+            let errorMessage = 'Auto Grade All failed.';
+
+            try {
+                const data = await response.json();
+                errorMessage = data.message || errorMessage;
+            } catch (e) {}
+
+            throw new Error(errorMessage);
+        }
+
+        if (!response.body) {
+            throw new Error('Your browser does not support streamed responses.');
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        let buffer = '';
+
+        while (true) {
+
+            const { value, done } = await reader.read();
+
+            if (done) {
+                break;
+            }
+
+            buffer += decoder.decode(value, { stream: true });
+
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+
+            for (const line of lines) {
+
+                if (!line.trim()) {
+                    continue;
+                }
+
+                onEvent(JSON.parse(line));
+            }
+        }
+
+        if (buffer.trim()) {
+            onEvent(JSON.parse(buffer));
+        }
+    }
+
+    form.addEventListener('submit', async function (event) {
+
+        event.preventDefault();
+
+      
+
+        const button = form.querySelector('button[type="submit"]');
+
+        if (button.disabled) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'Grading All Students...';
+
+        panel.classList.remove('hidden');
+
+        bar.style.width = '0%';
+        percent.textContent = '0%';
+        message.textContent = 'Starting local Python model...';
+
+        let completed = false;
+
+        try {
+
+            const csrfToken = form.querySelector(
+                'input[name="_token"]'
+            ).value;
+
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/x-ndjson',
+                    'X-CSRF-TOKEN': csrfToken
+                }
+            });
+
+            await readStream(response, function (data) {
+
+                if (data.type === 'fallback') {
+
+                    bar.style.width = '0%';
+                    percent.textContent = '0%';
+                    message.textContent = data.message;
+
+                }
+
+                if (data.type === 'progress') {
+
+                    const value = Math.max(
+                        0,
+                        Math.min(100, data.percent || 0)
+                    );
+
+                    bar.style.width = value + '%';
+                    percent.textContent = value + '%';
+                    message.textContent = data.message || 'Grading...';
+
+                }
+
+                if (data.type === 'error') {
+                    throw new Error(data.message);
+                }
+
+                if (data.type === 'complete') {
+
+                    completed = true;
+
+                    bar.style.width = '100%';
+                    percent.textContent = '100%';
+
+                    message.textContent =
+                        data.message + ' ' +
+                        data.processed_students + ' students and ' +
+                        data.processed_answers + ' answers processed.';
+
+                    // Allow the teacher to see the completed progress briefly.
+                    setTimeout(function () {
+                        window.location.href = data.redirect_url;
+                    }, 1200);
+                }
+
+            });
+
+            if (!completed) {
+                throw new Error('The grading process ended without a final result.');
+            }
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            message.style.color = '#f87171';
+
+            button.disabled = false;
+            button.textContent = 'Auto Grade All';
+
+        }
+
+    });
+
+});
+</script>
 </x-app2-layout>

@@ -121,6 +121,33 @@
                     <span id="autoGradeMessage"
                           class="text-sm text-gray-300"></span>
 
+                          <div id="autoGradeProgressPanel"
+     class="hidden w-full mt-5">
+
+    <div class="flex justify-between text-sm text-gray-300 mb-2">
+        <span id="autoGradeProgressMessage">
+            Preparing...
+        </span>
+
+        <span id="autoGradeProgressPercent">0%</span>
+    </div>
+
+    <div class="w-full h-3 rounded-full overflow-hidden"
+         style="background:#1e293b;">
+
+        <div id="autoGradeProgressBar"
+             class="h-full rounded-full"
+             style="
+                width:0%;
+                background:linear-gradient(90deg,#087cf0,#00d4ff);
+                transition:width .2s ease;
+             ">
+        </div>
+
+    </div>
+
+</div>
+
                 </div>
 
             </div>
@@ -305,56 +332,134 @@
 
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+     
+document.addEventListener('DOMContentLoaded', function () {
 
-            const button = document.getElementById('autoGradeButton');
-            const buttonText = document.getElementById('autoGradeButtonText');
-            const message = document.getElementById('autoGradeMessage');
-            const gradingForm = document.getElementById('gradingForm');
+    const button = document.getElementById('autoGradeButton');
+    const buttonText = document.getElementById('autoGradeButtonText');
+    const message = document.getElementById('autoGradeMessage');
+    const gradingForm = document.getElementById('gradingForm');
 
-            if (!button || !gradingForm) {
-                return;
+    const progressPanel = document.getElementById('autoGradeProgressPanel');
+    const progressBar = document.getElementById('autoGradeProgressBar');
+    const progressPercent = document.getElementById('autoGradeProgressPercent');
+    const progressMessage = document.getElementById('autoGradeProgressMessage');
+
+    if (!button || !gradingForm) {
+        return;
+    }
+
+    function updateProgress(data) {
+        if (data.type === 'fallback') {
+            progressMessage.textContent = data.message;
+            progressBar.style.width = '0%';
+            progressPercent.textContent = '0%';
+            return;
+        }
+
+        if (data.type === 'progress') {
+            const percent = Math.max(0, Math.min(100, data.percent || 0));
+
+            progressBar.style.width = percent + '%';
+            progressPercent.textContent = percent + '%';
+            progressMessage.textContent = data.message || 'Grading...';
+        }
+    }
+
+    async function readStream(response, onEvent) {
+        if (!response.ok) {
+            let errorMessage = 'Auto Grade failed.';
+
+            try {
+                const errorData = await response.json();
+                errorMessage = errorData.message || errorMessage;
+            } catch (e) {}
+
+            throw new Error(errorMessage);
+        }
+
+        if (!response.body) {
+            throw new Error('Your browser does not support streamed responses.');
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+            const { value, done } = await reader.read();
+
+            if (done) {
+                break;
             }
 
-            button.addEventListener('click', async function () {
+            buffer += decoder.decode(value, { stream: true });
 
-                const originalText = 'Auto Grade';
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
 
-                button.disabled = true;
-                buttonText.textContent = 'Grading...';
-
-                message.textContent = 'Running your local Python model...';
-                message.style.color = '#cbd5e1';
+            for (const line of lines) {
+                if (!line.trim()) {
+                    continue;
+                }
 
                 try {
+                    onEvent(JSON.parse(line));
+                } catch (error) {
+                    console.error('Invalid grading progress message:', line);
+                }
+            }
+        }
 
-                    const csrfToken = gradingForm.querySelector(
-                        'input[name="_token"]'
-                    ).value;
+        // Process any final message without a trailing newline.
+        if (buffer.trim()) {
+            onEvent(JSON.parse(buffer));
+        }
+    }
 
-                    const response = await fetch(
-                        button.dataset.autoGradeUrl,
-                        {
-                            method: 'POST',
-                            headers: {
-                                'Accept': 'application/json',
-                                'Content-Type': 'application/json',
-                                'X-CSRF-TOKEN': csrfToken
-                            },
-                            body: JSON.stringify({})
-                        }
-                    );
+    button.addEventListener('click', async function () {
 
-                    const data = await response.json();
+        button.disabled = true;
+        buttonText.textContent = 'Grading...';
 
-                    if (!response.ok) {
-                        throw new Error(
-                            data.message || 'Auto Grade failed.'
-                        );
-                    }
+        message.textContent = 'Starting local Python model...';
+        message.style.color = '#cbd5e1';
+
+        progressPanel.classList.remove('hidden');
+        progressBar.style.width = '0%';
+        progressPercent.textContent = '0%';
+
+        try {
+            const csrfToken = gradingForm.querySelector(
+                'input[name="_token"]'
+            ).value;
+
+            let completed = false;
+
+            const response = await fetch(button.dataset.autoGradeUrl, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/x-ndjson',
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify({})
+            });
+
+            await readStream(response, function (data) {
+
+                if (data.type === 'progress' || data.type === 'fallback') {
+                    updateProgress(data);
+                }
+
+                if (data.type === 'error') {
+                    throw new Error(data.message);
+                }
+
+                if (data.type === 'complete') {
+                    completed = true;
 
                     const suggestions = data.suggestions || {};
-
                     let updatedCount = 0;
 
                     Object.entries(suggestions).forEach(function ([questionId, suggestion]) {
@@ -387,27 +492,37 @@
                         updatedCount++;
                     });
 
+                    progressBar.style.width = '100%';
+                    progressPercent.textContent = '100%';
+
                     message.textContent =
-                        'Suggestions generated for ' + updatedCount +
-                        ' answer(s). Review them and save when ready.';
+                        data.message + ' Review ' + updatedCount +
+                        ' suggestion(s) and save your final marks.';
 
                     message.style.color = '#34d399';
-
-                } catch (error) {
-
-                    message.textContent = error.message;
-                    message.style.color = '#f87171';
-
-                } finally {
-
-                    button.disabled = false;
-                    buttonText.textContent = originalText;
-
                 }
-
             });
 
-        });
+            if (!completed) {
+                throw new Error('The grading process ended without a final result.');
+            }
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            message.style.color = '#f87171';
+
+        } finally {
+
+            button.disabled = false;
+            buttonText.textContent = 'Auto Grade';
+
+        }
+
+    });
+
+});
+
     </script>
 
 </x-app2-layout>

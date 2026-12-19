@@ -2,18 +2,29 @@
 
 require __DIR__ . '/vendor/autoload.php';
 
-$python = __DIR__ . '/.venv/Scripts/python.exe';
+use Symfony\Component\Process\Process;
 
-$process = new \Symfony\Component\Process\Process([
+$python = __DIR__ . '/.venv/Scripts/python.exe';
+$script = __DIR__ . '/python/check_answer.py';
+
+$process = new Process([
     $python,
-    '-c',
-    'import secrets; print("PYTHON STARTED"); print(secrets.token_hex(16))'
+    $script
 ]);
 
-$process->setTimeout(30);
+$process->setInput(json_encode([
+    'teacher_answer' => 'Plants require sunlight to produce food.',
+    'student_answer' => 'Sunlight is necessary for plants to make their own food.',
+]));
+
+$process->setTimeout(180);
+
 $process->run();
 
-echo "Python executable: " . $python . PHP_EOL;
-echo "Exit code: " . $process->getExitCode() . PHP_EOL;
-echo "Output: " . $process->getOutput() . PHP_EOL;
-echo "Error: " . $process->getErrorOutput() . PHP_EOL;
+echo "EXIT CODE: " . $process->getExitCode() . PHP_EOL;
+
+echo "OUTPUT:" . PHP_EOL;
+echo $process->getOutput();
+
+echo PHP_EOL . "ERROR:" . PHP_EOL;
+echo $process->getErrorOutput();
