@@ -614,8 +614,7 @@
 
     <footer class="footer">
 
-        © {{ date('Y') }} Teacher Assistant Platform.
-        All rights reserved.
+        Developed by Tanvir Ahmed (tanvirahmed2483@gmail.com)
 
     </footer>
 

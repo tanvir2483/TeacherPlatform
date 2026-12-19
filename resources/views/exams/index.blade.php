@@ -1,5 +1,114 @@
  <x-app2-layout>
 
+
+<style>
+/* ==========================================
+   MY EXAMINATIONS - MOBILE BUTTON FIX
+   Prevent cropping and horizontal overflow
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* Prevent card content from overflowing */
+    .me-exam-card {
+        overflow: visible !important;
+        min-width: 0 !important;
+        width: 100%;
+    }
+
+    .me-exam-card > .flex {
+        min-width: 0;
+        width: 100%;
+    }
+
+    /* Information section */
+    .me-exam-card .flex-1 {
+        min-width: 0;
+        width: 100%;
+    }
+
+    /* Action buttons container */
+    .me-exam-card .flex.flex-wrap {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        align-content: flex-start !important;
+        gap: 9px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+        padding: 2px 0 5px;
+    }
+
+    /* Individual action elements */
+    .me-exam-card .flex.flex-wrap > a,
+    .me-exam-card .flex.flex-wrap > form {
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        align-self: center !important;
+    }
+
+    /* Form buttons */
+    .me-exam-card .flex.flex-wrap > form button {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 40px !important;
+        height: auto !important;
+        padding: 10px 13px !important;
+        line-height: 1.3 !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Action links */
+    .me-exam-card .flex.flex-wrap > a {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 40px !important;
+        height: auto !important;
+        padding: 10px 13px !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+
+    .me-exam-card {
+        padding: 15px !important;
+    }
+
+    .me-exam-card .flex.flex-wrap {
+        gap: 8px !important;
+    }
+
+    .me-exam-card .flex.flex-wrap > a,
+    .me-exam-card .flex.flex-wrap > form button {
+        min-height: 38px !important;
+        padding: 9px 10px !important;
+        font-size: 11px !important;
+    }
+}
+</style>
+
+
     <x-slot name="header">
        <div class="me-header">
             <h2 style="
@@ -48,7 +157,7 @@
                         Manage your examinations, questions and student results.
                     </p>
                 </div>
-
+<br>
 
                 <!-- CREATE EXAM BUTTON -->
                 <a href="{{ route('exams.create') }}"
@@ -71,12 +180,17 @@
                    onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 30px rgba(56,189,248,0.4)'"
                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 25px rgba(56,189,248,0.2)'">
 
+                   
+
                     <span style="font-size: 22px;">+</span>
                     Make New Exam
 
                 </a>
 
             </div>
+
+            <br>
+          
 
 
             <!-- EXAMINATIONS LIST -->

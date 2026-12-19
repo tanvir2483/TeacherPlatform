@@ -250,6 +250,400 @@ nav[role="navigation"] span {
 </style>
 
 
+<style>
+/* ================================================
+   EXAMINATION RESULTS - MOBILE OVERFLOW FIX
+   Desktop remains unchanged
+================================================ */
+
+/* Prevent page-level horizontal overflow */
+html,
+body {
+    overflow-x: hidden;
+}
+
+.py-8,
+.py-8 > .max-w-7xl {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Allow long content to wrap */
+.py-8 * {
+    min-width: 0;
+}
+
+/* ================================================
+   MOBILE PAGE SPACING
+================================================ */
+
+@media (max-width: 767px) {
+
+    .py-8 {
+        padding-top: 15px !important;
+        padding-bottom: 25px !important;
+    }
+
+    .py-8 > .max-w-7xl {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    /* ============================================
+       EXAM INFORMATION CARD
+    ============================================ */
+
+    .max-w-7xl > .bg-white:first-child {
+        width: 100% !important;
+        padding: 17px !important;
+        border-radius: 15px !important;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    .max-w-7xl > .bg-white:first-child h3 {
+        font-size: 19px !important;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .max-w-7xl > .bg-white:first-child p {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    /* ============================================
+       AUTO GRADE BUTTON
+    ============================================ */
+
+    #autoGradeAllForm {
+        display: block !important;
+        width: 100% !important;
+        margin-top: 15px !important;
+    }
+
+    #autoGradeAllForm button {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 45px;
+        padding: 12px 15px !important;
+        font-size: 13px !important;
+        box-sizing: border-box;
+        white-space: normal;
+    }
+
+    /* ============================================
+       PROGRESS PANEL
+    ============================================ */
+
+    #autoGradeAllProgressPanel {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 13px !important;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    #autoGradeAllProgressPanel .flex {
+        flex-wrap: wrap !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+    }
+
+    #autoGradeAllProgressMessage {
+        flex: 1 1 150px;
+        min-width: 0;
+        font-size: 12px !important;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    #autoGradeAllProgressPercent {
+        flex: 0 0 auto;
+        font-size: 13px;
+    }
+
+    #autoGradeAllProgressPanel .w-full.h-3 {
+        width: 100% !important;
+    }
+
+    /* ============================================
+       DOWNLOAD COMBINED RESULT
+    ============================================ */
+
+    .max-w-7xl > .bg-white:first-child > .mt-5 {
+        width: 100%;
+    }
+
+    .max-w-7xl > .bg-white:first-child a[href*="combined-pdf"] {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        max-width: 100%;
+        min-height: 45px;
+        padding: 11px 12px !important;
+        box-sizing: border-box;
+        text-align: center;
+        font-size: 12px;
+        white-space: normal;
+        line-height: 1.5;
+    }
+
+    /* ============================================
+       STUDENT TABLE -> MOBILE CARDS
+    ============================================ */
+
+    .py-8 .overflow-x-auto {
+        overflow-x: visible !important;
+        width: 100% !important;
+    }
+
+    .py-8 table thead {
+        display: none !important;
+    }
+
+    .py-8 table,
+    .py-8 table tbody {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .py-8 table tbody {
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .py-8 table tbody tr {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-bottom: 14px;
+        padding: 12px 15px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(15,23,42,.05);
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .py-8 table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Each information field */
+    .py-8 table tbody td {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 10px 0 !important;
+        border: none !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+        font-size: 13px !important;
+        line-height: 1.5;
+        text-align: right;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    /* Automatic labels */
+    .py-8 table tbody td:nth-child(1)::before {
+        content: "STUDENT";
+    }
+
+    .py-8 table tbody td:nth-child(2)::before {
+        content: "ROLL";
+    }
+
+    .py-8 table tbody td:nth-child(3)::before {
+        content: "OBTAINED MARKS";
+    }
+
+    .py-8 table tbody td:nth-child(4)::before {
+        content: "TOTAL MARKS";
+    }
+
+    .py-8 table tbody td:nth-child(5)::before {
+        content: "SUBMITTED AT";
+    }
+
+    .py-8 table tbody td:nth-child(6)::before {
+        content: "ACTIONS";
+    }
+
+    /* Label appearance */
+    .py-8 table tbody td::before {
+        flex: 0 0 100px;
+        color: #64748b;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .6px;
+        text-align: left;
+    }
+
+    /* Student name */
+    .py-8 table tbody td:first-child {
+        color: #0f172a;
+        font-size: 14px !important;
+        font-weight: 800;
+    }
+
+    /* Marks */
+    .py-8 table tbody td:nth-child(3) {
+        font-weight: 800;
+        color: #0f766e;
+    }
+
+    .py-8 table tbody td:nth-child(4) {
+        font-weight: 700;
+    }
+
+    /* Submission date */
+    .py-8 table tbody td:nth-child(5) {
+        font-size: 11px !important;
+    }
+
+    /* ============================================
+       ACTION LINKS - STACKED AND FULLY VISIBLE
+    ============================================ */
+
+    .py-8 table tbody td:nth-child(6) {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 9px !important;
+        padding-top: 13px !important;
+        padding-bottom: 2px !important;
+        border-bottom: none !important;
+    }
+
+    .py-8 table tbody td:nth-child(6)::before {
+        flex: none;
+        width: 100%;
+        margin-bottom: 2px;
+    }
+
+    .py-8 table tbody td:nth-child(6) > div {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        gap: 9px !important;
+        white-space: normal !important;
+    }
+
+    .py-8 table tbody td:nth-child(6) a {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 40px;
+        padding: 10px 12px !important;
+        box-sizing: border-box;
+        font-size: 12px !important;
+        line-height: 1.4;
+        white-space: normal !important;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    /* ============================================
+       MOBILE CARDS - DARK MODE
+       Keep white cards and dark text
+    ============================================ */
+
+    html[data-theme="dark"] .py-8 table tbody tr {
+        background: #ffffff !important;
+        border-color: #e2e8f0 !important;
+    }
+
+    html[data-theme="dark"] .py-8 table tbody td {
+        color: #334155 !important;
+        border-bottom-color: #e2e8f0 !important;
+    }
+
+    html[data-theme="dark"] .py-8 table tbody td::before {
+        color: #64748b !important;
+    }
+
+    html[data-theme="dark"] .py-8 table tbody td:first-child {
+        color: #0f172a !important;
+    }
+
+    html[data-theme="dark"] .py-8 table tbody td:nth-child(3) {
+        color: #0f766e !important;
+    }
+
+    html[data-theme="dark"] .py-8 table tbody td:nth-child(6) a {
+        color: #2563eb !important;
+    }
+
+    /* ============================================
+       PAGINATION
+    ============================================ */
+
+    .py-8 .p-4 {
+        padding: 13px 8px !important;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .py-8 nav[role="navigation"] {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+/* ================================================
+   EXTRA SMALL PHONES
+================================================ */
+
+@media (max-width: 380px) {
+
+    .py-8 > .max-w-7xl {
+        padding-left: 9px !important;
+        padding-right: 9px !important;
+    }
+
+    .max-w-7xl > .bg-white:first-child {
+        padding: 14px !important;
+    }
+
+    .py-8 table tbody {
+        padding: 9px;
+    }
+
+    .py-8 table tbody tr {
+        padding: 10px 11px;
+    }
+
+    .py-8 table tbody td::before {
+        flex-basis: 88px;
+        font-size: 8px;
+    }
+
+    .py-8 table tbody td {
+        gap: 7px;
+        font-size: 12px !important;
+    }
+}
+</style>
+
+
+
 
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
