@@ -1,11 +1,7 @@
  <x-app2-layout>
 
     <x-slot name="header">
-        <div style="
-            background: linear-gradient(135deg, #071629, #102b4c);
-            border-bottom: 1px solid rgba(56,189,248,0.2);
-            padding: 18px 25px;
-        ">
+       <div class="me-header">
             <h2 style="
                 color: #ffffff;
                 font-size: 22px;
@@ -17,28 +13,13 @@
         </div>
     </x-slot>
 
-    <div style="
-        min-height: 100vh;
-        background:
-            radial-gradient(ellipse at top left, rgba(14,116,144,0.22), transparent 45%),
-            radial-gradient(ellipse at bottom right, rgba(37,99,235,0.16), transparent 45%),
-            linear-gradient(135deg, #050d1a, #091a30, #071426);
-        padding: 45px 15px;
-    ">
+  <div class="me-page">
 
         <div class="max-w-7xl mx-auto">
 
             <!-- SUCCESS MESSAGE -->
             @if(session('success'))
-                <div style="
-                    background: rgba(16,185,129,0.12);
-                    border: 1px solid rgba(52,211,153,0.4);
-                    color: #6ee7b7;
-                    padding: 16px 20px;
-                    border-radius: 12px;
-                    margin-bottom: 25px;
-                    backdrop-filter: blur(15px);
-                ">
+              <div class="me-success">
                     <span style="font-weight: 600;">
                         ✓ {{ session('success') }}
                     </span>
@@ -101,23 +82,9 @@
             <!-- EXAMINATIONS LIST -->
             @forelse($exams as $exam)
 
-                <div style="
-                    background: linear-gradient(
-                        135deg,
-                        rgba(15,35,60,0.88),
-                        rgba(10,25,45,0.94)
-                    );
-                    border: 1px solid rgba(96,165,250,0.19);
-                    border-radius: 18px;
-                    padding: 27px;
-                    margin-bottom: 22px;
-                    backdrop-filter: blur(18px);
-                    -webkit-backdrop-filter: blur(18px);
-                    box-shadow: 0 10px 35px rgba(0,0,0,0.22);
-                    transition: all 0.3s ease;
-                "
-                onmouseover="this.style.borderColor='rgba(56,189,248,0.5)'; this.style.boxShadow='0 12px 35px rgba(14,165,233,0.10)'"
-                onmouseout="this.style.borderColor='rgba(96,165,250,0.19)'; this.style.boxShadow='0 10px 35px rgba(0,0,0,0.22)'">
+               <div class="me-exam-card"
+     onmouseover="this.style.borderColor='rgba(56,189,248,0.5)'; this.style.boxShadow='0 12px 35px rgba(14,165,233,0.10)'"
+     onmouseout="this.style.borderColor=''; this.style.boxShadow=''">
 
                     <div class="flex flex-col lg:flex-row justify-between gap-7">
 
@@ -319,9 +286,9 @@
 
                                 <button type="submit"
                                         style="
-                                            background: rgba(71,85,105,0.2);
-                                            color: #cbd5e1;
-                                            border: 1px solid rgba(148,163,184,0.25);
+                                            background: rgba(239,68,68,0.10);
+color: #ef4444;
+border: 1px solid rgba(239,68,68,0.30);
                                             padding: 11px 17px;
                                             border-radius: 10px;
                                             font-size: 13px;
@@ -347,15 +314,7 @@
             @empty
 
                 <!-- EMPTY STATE -->
-                <div style="
-                    background: rgba(15,35,60,0.75);
-                    border: 1px solid rgba(96,165,250,0.2);
-                    border-radius: 20px;
-                    padding: 65px 20px;
-                    text-align: center;
-                    backdrop-filter: blur(18px);
-                    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
-                ">
+                <div class="me-empty">
 
                     <div style="
                         font-size: 45px;
@@ -403,285 +362,350 @@
 
     </div>
 
-
-
 <style>
+
 /* ==========================================
    MY EXAMINATIONS
-   THEME-INDEPENDENT ENHANCEMENTS
-   No color/background overrides
+   LIGHT / DARK THEME
+   Uses layouts.app2 data-theme
 ========================================== */
 
-/* Main content width and spacing */
-.max-w-7xl {
-    width: 100%;
+/* Header */
+.me-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 25px;
 }
 
-/* Main page heading */
-.max-w-7xl > .flex:first-child {
-    align-items: center;
+.me-header h2 {
+    color: var(--text) !important;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .5px;
 }
 
-.max-w-7xl h1 {
+/* Main page */
+.me-page {
+    min-height: 100vh;
+    background: var(--page-bg);
+    color: var(--text);
+    padding: 45px 15px;
+    transition: background .2s, color .2s;
+}
+
+/* Page heading */
+.me-page .max-w-7xl > .flex:first-child h1 {
+    color: var(--text) !important;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: .3px;
     line-height: 1.3;
-    letter-spacing: -0.5px;
 }
 
-.max-w-7xl h2 {
-    line-height: 1.4;
+.me-page .max-w-7xl > .flex:first-child p {
+    color: var(--muted) !important;
 }
 
-/* Exam cards */
-.max-w-7xl > div[style*="backdrop-filter"] {
+/* Examination cards */
+.me-exam-card {
     position: relative;
     overflow: hidden;
-    transition:
-        transform .25s ease,
-        box-shadow .25s ease,
-        border-color .25s ease;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 27px;
+    margin-bottom: 22px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease,
+                border-color .25s ease;
 }
 
-.max-w-7xl > div[style*="backdrop-filter"]:hover {
+.me-exam-card:hover {
     transform: translateY(-3px);
 }
 
 /* Exam name */
-.max-w-7xl h2[style*="font-size: 22px"] {
+.me-exam-card h2 {
+    color: var(--text) !important;
+    font-size: 22px;
+    font-weight: 750;
+    margin-bottom: 18px;
     line-height: 1.45;
     overflow-wrap: anywhere;
 }
 
 /* Exam information labels */
-.max-w-7xl p[style*="text-transform: uppercase"] {
-    letter-spacing: 1.2px;
+.me-exam-card .grid p:first-child {
+    color: var(--muted) !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     line-height: 1.5;
 }
 
 /* Exam information values */
-.max-w-7xl p[style*="margin-top: 5px"] {
+.me-exam-card .grid p:last-child {
+    color: var(--text) !important;
+    font-size: 15px;
+    margin-top: 5px;
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
+/* Exam code */
+.me-exam-card .grid > div:nth-child(2) p:last-child {
+    color: var(--accent) !important;
+    font-weight: 700;
+}
+
+/* Questions and submissions */
+.me-exam-card .grid > div:nth-child(3) p:last-child,
+.me-exam-card .grid > div:nth-child(4) p:last-child {
+    font-size: 17px;
+    font-weight: 700;
+}
+
 /* Status badges */
-.max-w-7xl span[style*="border-radius: 30px"] {
-    min-height: 32px;
+.me-exam-card .mt-6 > span {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    white-space: nowrap;
+    gap: 8px;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 32px;
 }
 
 /* Action buttons */
-.max-w-7xl a[style*="border-radius: 10px"],
-.max-w-7xl button[type="submit"] {
+.me-exam-card .flex.flex-wrap {
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 10px;
+}
+
+.me-exam-card .flex.flex-wrap > a,
+.me-exam-card .flex.flex-wrap > form {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    height: auto;
+}
+
+.me-exam-card .flex.flex-wrap > form {
+    display: block;
+    margin: 0;
+}
+
+.me-exam-card .flex.flex-wrap > a,
+.me-exam-card .flex.flex-wrap > form button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 42px;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
     white-space: nowrap;
     cursor: pointer;
-    transition:
-        transform .2s ease,
-        filter .2s ease,
-        box-shadow .2s ease;
+    transition: transform .2s ease, filter .2s ease;
 }
 
-/* Button hover movement */
-.max-w-7xl a[style*="border-radius: 10px"]:hover,
-.max-w-7xl button[type="submit"]:hover {
+.me-exam-card .flex.flex-wrap > a:hover,
+.me-exam-card .flex.flex-wrap > form button:hover {
     transform: translateY(-2px);
 }
 
-/* Button active effect */
-.max-w-7xl a[style*="border-radius: 10px"]:active,
-.max-w-7xl button[type="submit"]:active {
-    transform: translateY(0);
-}
-
-/* Forms inside action section */
-.max-w-7xl .flex form {
-    margin: 0;
-}
-
-/* Create exam button */
-.max-w-7xl a[href*="exams.create"] {
-    min-height: 48px;
-    white-space: nowrap;
-}
-
 /* Success message */
-.max-w-7xl > div[style*="backdrop-filter"] span {
+.me-success {
+    background: rgba(16,185,129,.09);
+    border: 1px solid rgba(16,185,129,.3);
+    color: #047857;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(15px);
+}
+
+.me-success span {
+    color: inherit !important;
+    font-weight: 600;
     line-height: 1.7;
 }
 
 /* Empty state */
-.max-w-7xl > div[style*="text-align: center"] {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+.me-empty {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 65px 20px;
+    text-align: center;
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
+}
+
+.me-empty h2 {
+    color: var(--text) !important;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.me-empty p {
+    color: var(--muted) !important;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* Create examination button */
+.me-page a[href*="exams.create"] {
+    white-space: nowrap;
 }
 
 /* Keyboard accessibility */
-.max-w-7xl a:focus-visible,
-.max-w-7xl button:focus-visible {
-    outline: 2px solid currentColor;
+.me-page a:focus-visible,
+.me-page button:focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 4px;
 }
 
 /* ==========================================
-   TABLET AND MOBILE
+   DARK THEME
+========================================== */
+
+html[data-theme="dark"] .me-header {
+    background: linear-gradient(135deg, #071629, #102b4c);
+    border-color: rgba(56,189,248,.2);
+}
+
+html[data-theme="dark"] .me-header h2 {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .me-page {
+    background:
+        radial-gradient(ellipse at top left, rgba(14,116,144,.22), transparent 45%),
+        radial-gradient(ellipse at bottom right, rgba(37,99,235,.16), transparent 45%),
+        linear-gradient(135deg, #050d1a, #091a30, #071426);
+}
+
+html[data-theme="dark"] .me-exam-card {
+    background: linear-gradient(
+        135deg,
+        rgba(15,35,60,.88),
+        rgba(10,25,45,.94)
+    );
+    border-color: rgba(96,165,250,.19);
+    box-shadow: 0 10px 35px rgba(0,0,0,.22);
+}
+
+html[data-theme="dark"] .me-exam-card h2 {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .me-exam-card .grid p:first-child {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .me-exam-card .grid p:last-child {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .me-exam-card .grid > div:nth-child(2) p:last-child {
+    color: #67e8f9 !important;
+}
+
+html[data-theme="dark"] .me-success {
+    background: rgba(16,185,129,.12);
+    border-color: rgba(52,211,153,.4);
+    color: #6ee7b7;
+}
+
+html[data-theme="dark"] .me-empty {
+    background: rgba(15,35,60,.75);
+    border-color: rgba(96,165,250,.2);
+}
+
+html[data-theme="dark"] .me-empty h2 {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .me-empty p {
+    color: #94a3b8 !important;
+}
+
+/* ==========================================
+   RESPONSIVE
 ========================================== */
 
 @media (max-width: 1024px) {
-
-    .max-w-7xl > div[style*="backdrop-filter"] {
-        padding: 23px !important;
+    .me-exam-card {
+        padding: 23px;
     }
-
-    .max-w-7xl .flex.flex-wrap {
-        justify-content: flex-start;
-    }
-
 }
 
 @media (max-width: 768px) {
-
-    /* Main page spacing */
-    .max-w-7xl {
-        padding-left: 5px;
-        padding-right: 5px;
+    .me-page {
+        padding: 30px 12px;
     }
 
-    /* Page heading */
-    .max-w-7xl h1 {
-        font-size: 25px !important;
+    .me-page .max-w-7xl > .flex:first-child h1 {
+        font-size: 25px;
     }
 
-    /* Exam cards */
-    .max-w-7xl > div[style*="backdrop-filter"] {
-        padding: 20px !important;
-        border-radius: 15px !important;
-        margin-bottom: 18px !important;
+    .me-exam-card {
+        padding: 20px;
+        border-radius: 15px;
     }
 
-    /* Exam title */
-    .max-w-7xl h2[style*="font-size: 22px"] {
-        font-size: 20px !important;
+    .me-exam-card h2 {
+        font-size: 20px;
     }
-
-    /* Action buttons */
-    .max-w-7xl .flex.flex-wrap {
-        gap: 10px;
-    }
-
-    .max-w-7xl a[style*="border-radius: 10px"],
-    .max-w-7xl button[type="submit"] {
-        padding: 10px 14px !important;
-        font-size: 12px !important;
-    }
-
-    /* Main create button */
-    .max-w-7xl a[href*="exams.create"] {
-        padding: 12px 19px !important;
-    }
-
 }
 
 @media (max-width: 480px) {
-
-    /* Page heading */
-    .max-w-7xl h1 {
-        font-size: 22px !important;
+    .me-page .max-w-7xl > .flex:first-child h1 {
+        font-size: 22px;
     }
 
-    .max-w-7xl p {
-        overflow-wrap: anywhere;
-    }
-
-    /* Exam information grid */
-    .max-w-7xl .grid {
+    .me-exam-card .grid {
         row-gap: 17px;
     }
 
-    /* Action buttons */
-    .max-w-7xl .flex.flex-wrap {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
+    .me-exam-card .flex.flex-wrap {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
     }
 
-    .max-w-7xl .flex.flex-wrap > a,
-    .max-w-7xl .flex.flex-wrap > form {
-        width: 100%;
+    .me-exam-card .flex.flex-wrap > a,
+    .me-exam-card .flex.flex-wrap > form {
+        width: auto;
     }
 
-    .max-w-7xl .flex.flex-wrap > form button,
-    .max-w-7xl .flex.flex-wrap > a {
-        width: 100%;
-        box-sizing: border-box;
+    .me-exam-card .flex.flex-wrap > a,
+    .me-exam-card .flex.flex-wrap > form button {
+        padding: 10px 12px;
+        font-size: 12px;
     }
 
-    /* Empty state */
-    .max-w-7xl > div[style*="text-align: center"] {
-        padding: 45px 18px !important;
+    .me-empty {
+        padding: 45px 18px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .max-w-7xl * {
+    .me-exam-card,
+    .me-exam-card * {
         transition: none !important;
         animation: none !important;
     }
 }
-
-
-/* FIX: ACTION BUTTONS STRETCHING VERTICALLY */
-
-.max-w-7xl .flex.flex-wrap {
-    align-items: flex-start !important;
-    align-content: flex-start !important;
-}
-
-.max-w-7xl .flex.flex-wrap > a,
-.max-w-7xl .flex.flex-wrap > form {
-    flex: 0 0 auto !important;
-    align-self: flex-start !important;
-    height: auto !important;
-}
-
-.max-w-7xl .flex.flex-wrap > form {
-    display: block !important;
-    margin: 0 !important;
-}
-
-.max-w-7xl .flex.flex-wrap > form button {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 11px 17px !important;
-    line-height: 1.4 !important;
-    align-self: flex-start !important;
-}
-
-.max-w-7xl .flex.flex-wrap > a {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 11px 17px !important;
-    line-height: 1.4 !important;
-}
-
-@media (max-width: 480px) {
-    .max-w-7xl .flex.flex-wrap {
-        display: flex !important;
-        align-items: flex-start !important;
-    }
-
-    .max-w-7xl .flex.flex-wrap > a,
-    .max-w-7xl .flex.flex-wrap > form {
-        width: auto !important;
-    }
-}
-
 </style>
 
 </x-app2-layout>

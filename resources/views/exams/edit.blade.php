@@ -122,4 +122,130 @@
 
     </div>
 
+
+<style>
+/* =========================================
+   EDIT EXAMINATION
+   COMPACT & NARROW FORM DESIGN
+========================================= */
+
+body {
+    overflow-x: hidden;
+}
+
+/* Main container */
+.max-w-3xl {
+    max-width: 540px !important;
+    width: 100%;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Main card */
+.max-w-3xl > .bg-white {
+    padding: 27px !important;
+    border-radius: 15px !important;
+    box-sizing: border-box;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.09) !important;
+}
+
+/* Heading */
+.max-w-3xl h1 {
+    font-size: 22px !important;
+    margin-bottom: 22px !important;
+    line-height: 1.4;
+}
+
+/* Labels */
+.max-w-3xl label {
+    display: block;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    margin-bottom: 8px !important;
+}
+
+/* Inputs */
+.max-w-3xl input[type="text"],
+.max-w-3xl input[type="datetime-local"] {
+    width: 100% !important;
+    min-height: 42px;
+    padding: 10px 13px !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Input focus */
+.max-w-3xl input:focus {
+    outline: none !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12) !important;
+}
+
+/* Form spacing */
+.max-w-3xl .mb-5 {
+    margin-bottom: 17px !important;
+}
+
+.max-w-3xl .mb-6 {
+    margin-bottom: 22px !important;
+}
+
+/* Update button */
+.max-w-3xl button[type="submit"] {
+    padding: 11px 23px !important;
+    min-height: 41px;
+    font-size: 13px !important;
+    font-weight: 700;
+    border-radius: 9px !important;
+    transition: all 0.2s ease;
+}
+
+.max-w-3xl button[type="submit"]:hover {
+    background-color: #1d4ed8 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37,99,235,0.2);
+}
+
+/* Validation errors */
+.max-w-3xl .bg-red-100 {
+    padding: 13px 16px !important;
+    font-size: 12px;
+    border-radius: 9px !important;
+    margin-bottom: 18px !important;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 640px) {
+
+    .max-w-3xl {
+        max-width: 100% !important;
+    }
+
+    .max-w-3xl > .bg-white {
+        padding: 19px !important;
+    }
+
+    .max-w-3xl h1 {
+        font-size: 20px !important;
+    }
+
+    .max-w-3xl button[type="submit"] {
+        padding: 10px 18px !important;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .max-w-3xl > .bg-white {
+        padding: 15px !important;
+    }
+}
+</style>
+    
 </x-app2-layout>
