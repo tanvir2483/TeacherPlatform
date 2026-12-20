@@ -1,17 +1,40 @@
-
 import sys
 import json
 import os
 import re
 from pathlib import Path
 
-import numpy as np
+# ==========================================
+# LIMIT CPU AND TOKENIZER THREADS
+# ==========================================
 
-# Force offline operation: use only the model stored in this project.
+# Numerical libraries: set BEFORE importing them.
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+
+# Hugging Face tokenizer: prevent Rayon thread exhaustion.
+os.environ["RAYON_NUM_THREADS"] = "1"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+# Offline operation: use the existing local model.
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
+# Import numerical and NLP libraries only after setting environment.
+import numpy as np
+import torch
 from sentence_transformers import SentenceTransformer
+
+# Limit PyTorch threads.
+torch.set_num_threads(1)
+torch.set_num_interop_threads(1)
+
+# ==========================================
+# PROJECT AND MODEL PATHS
+# ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "models" / "all-MiniLM-L6-v2"

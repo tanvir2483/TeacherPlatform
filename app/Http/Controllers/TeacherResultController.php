@@ -197,6 +197,8 @@ private function streamGrading(
             flush();
         };
 
+        try {
+
         $total = count($items);
         $scores = [];
         $usedFallback = false;
@@ -234,21 +236,46 @@ private function streamGrading(
                 ];
             }, $items);
 
-            $windowsEnvironment = [];
+         // ==========================================
+// PYTHON PROCESS ENVIRONMENT
+// ==========================================
 
+// Limit CPU and tokenizer threads on both Windows and Linux.
+$pythonEnvironment = [
+    // Numerical libraries.
+    'OPENBLAS_NUM_THREADS' => '1',
+    'OMP_NUM_THREADS' => '1',
+    'MKL_NUM_THREADS' => '1',
+    'NUMEXPR_NUM_THREADS' => '1',
+    'VECLIB_MAXIMUM_THREADS' => '1',
+
+    // Hugging Face tokenizer.
+    'RAYON_NUM_THREADS' => '1',
+    'TOKENIZERS_PARALLELISM' => 'false',
+
+    // Use the existing local model without internet access.
+    'HF_HUB_OFFLINE' => '1',
+    'TRANSFORMERS_OFFLINE' => '1',
+];
+
+// Preserve Windows-specific environment variables.
+// These are added only when running on Windows.
 if (PHP_OS_FAMILY === 'Windows') {
-    $windowsEnvironment = [
-        'SystemRoot' => getenv('SystemRoot') ?: 'C:\\Windows',
-        'WINDIR' => getenv('WINDIR') ?: 'C:\\Windows',
-        'TEMP' => sys_get_temp_dir(),
-        'TMP' => sys_get_temp_dir(),
-    ];
+    $pythonEnvironment['SystemRoot'] =
+        getenv('SystemRoot') ?: 'C:\\Windows';
+
+    $pythonEnvironment['WINDIR'] =
+        getenv('WINDIR') ?: 'C:\\Windows';
+
+    $pythonEnvironment['TEMP'] = sys_get_temp_dir();
+    $pythonEnvironment['TMP'] = sys_get_temp_dir();
 }
 
+// Start Python with the configured environment.
 $process = new Process(
     [$python, $script],
     base_path(),
-    $windowsEnvironment
+    $pythonEnvironment
 );
 
             $process->setInput(json_encode([
@@ -503,6 +530,24 @@ $process = new Process(
                     : 'Python semantic grading completed successfully.',
             ]);
         }
+
+            } catch (Throwable $exception) {
+
+        \Illuminate\Support\Facades\Log::error(
+            'Unexpected error inside grading stream.',
+            [
+                'message' => $exception->getMessage(),
+                'exception' => get_class($exception),
+                'file' => $exception->getFile(),
+                'line' => $exception->getLine(),
+            ]
+        );
+
+        $send([
+            'type' => 'error',
+            'message' => 'An unexpected error occurred while processing grading. Check the Laravel log for details.',
+        ]);
+    }
 
     }, 200, [
         'Content-Type' => 'application/x-ndjson; charset=UTF-8',
