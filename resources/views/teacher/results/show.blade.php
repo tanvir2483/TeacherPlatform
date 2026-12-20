@@ -90,11 +90,11 @@
                  ">
 
                 <h2 class="text-xl font-bold mb-3">
-                    Grade Student Answers
+                    Examine Student Answers
                 </h2>
 
                 <p class="text-gray-400 text-sm mb-5">
-                    Enter marks manually, or use Auto Grade to receive
+                    Enter marks manually, or use Auto Mark to receive
                     suggested marks from your local Python model.
                     You can edit the suggestions before saving.
                 </p>
@@ -113,7 +113,7 @@
                         ">
 
                         <span id="autoGradeButtonText">
-                            Auto Grade
+                            Auto Mark
                         </span>
 
                     </button>

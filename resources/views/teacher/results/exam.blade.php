@@ -713,7 +713,7 @@ body {
             cursor:pointer;
         "
     >
-        Auto Grade All
+        Auto Mark All
     </button>
 </form>
 
