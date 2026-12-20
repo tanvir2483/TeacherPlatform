@@ -1,6 +1,7 @@
 <x-app2-layout>
 
 
+
 <style>
 /* ================================================
    MY EXAMINATION RESULTS
@@ -395,37 +396,41 @@ html[data-theme="dark"] .py-8 .bg-white.p-8 p {
         font-size: 12px;
     }
 
-    /* Dark mode mobile cards retain white backgrounds */
+    /* Dark mode mobile cards */
     html[data-theme="dark"] .py-8 table tbody tr {
-        background: #ffffff !important;
-        border-color: #e2e8f0 !important;
+        background: #0f1e32 !important;
+        border-color: #29415e !important;
+    }
+
+    html[data-theme="dark"] .py-8 table tbody tr:hover {
+        background: #1a304a !important;
     }
 
     html[data-theme="dark"] .py-8 table tbody td {
-        color: #334155 !important;
-        border-bottom-color: #e2e8f0 !important;
+        color: #cbd5e1 !important;
+        border-bottom-color: #29415e !important;
     }
 
     html[data-theme="dark"] .py-8 table tbody td::before {
-        color: #64748b !important;
+        color: #94a3b8 !important;
     }
 
     html[data-theme="dark"] .py-8 table tbody td:first-child {
-        color: #0f172a !important;
+        color: #ffffff !important;
     }
 
     html[data-theme="dark"] .py-8 table tbody td:nth-child(3) {
-        color: #2563eb !important;
+        color: #67e8f9 !important;
     }
 
     html[data-theme="dark"] .py-8 table tbody td:nth-child(4) {
-        color: #0f766e !important;
+        color: #6ee7b7 !important;
     }
 
     html[data-theme="dark"] .py-8 table tbody td:last-child a {
-        color: #2563eb !important;
-        background: #eff6ff !important;
-        border-color: #bfdbfe;
+        color: #93c5fd !important;
+        background: rgba(37,99,235,.16) !important;
+        border-color: rgba(96,165,250,.3) !important;
     }
 
     /* Pagination */
@@ -461,6 +466,7 @@ html[data-theme="dark"] .py-8 .bg-white.p-8 p {
     }
 }
 </style>
+
 
 
     <x-slot name="header">

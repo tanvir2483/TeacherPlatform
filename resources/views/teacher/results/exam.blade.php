@@ -2,410 +2,355 @@
 
 
 <style>
-/* =========================================
-   EXAMINATION RESULTS - THEME INDEPENDENT
-   No color or background overrides
-========================================= */
+/* =====================================================
+   MY EXAMINATION RESULTS
+   PREMIUM RESPONSIVE DESIGN
+   HTML UNCHANGED
+===================================================== */
 
-/* Main content spacing */
-.max-w-7xl {
-    width: 100%;
+/* Main page */
+.py-8 {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 35px 22px !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
 }
 
-/* Exam information card */
-.max-w-7xl > .bg-white:first-child {
-    border-radius: 16px !important;
-    padding: 28px !important;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
-    transition: box-shadow .25s ease, transform .25s ease;
+/* Main container - control excessive width */
+.py-8 > .max-w-7xl {
+    width: 100% !important;
+    max-width: 1080px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
 }
 
-/* Exam title */
-h3 {
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: .3px;
-    line-height: 1.4;
-}
-
-/* Exam information spacing */
-.text-gray-600 {
-    margin-top: 8px;
-    line-height: 1.7;
-}
-
-/* Table container */
-.overflow-x-auto {
-    border-radius: 14px;
-}
-
-/* Table layout */
-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-}
-
-/* Table headings */
-thead th {
-    font-size: 11px !important;
-    font-weight: 800 !important;
-    letter-spacing: 1px;
-    padding: 18px 22px !important;
-    white-space: nowrap;
-}
-
-/* Table cells */
-tbody td {
-    padding: 18px 22px !important;
-    vertical-align: middle;
-}
-
-/* Table row animation */
-tbody tr {
-    transition: transform .2s ease, box-shadow .2s ease;
-}
-
-tbody tr:hover {
-    transform: translateY(-1px);
-}
-
-/* Student name */
-tbody td:first-child {
-    font-weight: 700;
-}
-
-/* Obtained marks */
-tbody td.font-semibold {
-    font-weight: 800;
-    font-size: 15px;
-}
-
-/* =========================================
-   AUTO GRADE ALL BUTTON
-========================================= */
-
-button[type="submit"] {
-    border-radius: 11px !important;
-    padding: 13px 25px !important;
-    font-weight: 800 !important;
-    letter-spacing: .3px;
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-
-button[type="submit"]:hover {
-    transform: translateY(-2px);
-}
-
-button[type="submit"]:active {
-    transform: translateY(0);
-}
-
-/* =========================================
-   DOWNLOAD BUTTONS
-========================================= */
-
-a[href*="combined-pdf"],
-a[href*="/pdf"] {
-    border-radius: 10px !important;
-    font-weight: 800 !important;
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-
-a[href*="combined-pdf"]:hover,
-a[href*="/pdf"]:hover {
-    transform: translateY(-2px);
-}
-
-a[href*="combined-pdf"]:active,
-a[href*="/pdf"]:active {
-    transform: translateY(0);
-}
-
-/* View details link */
-a[href*="/results/"]:not([href*="/pdf"]):not([href*="combined-pdf"]) {
-    font-weight: 700;
-    text-decoration: none;
-    transition: opacity .2s ease;
-}
-
-a[href*="/results/"]:not([href*="/pdf"]):not([href*="combined-pdf"]):hover {
-    opacity: .75;
-}
-
-/* =========================================
-   ALERT MESSAGES
-========================================= */
-
-.text-green-300,
-.text-red-300 {
-    border-radius: 12px;
-    padding: 15px 18px;
-    line-height: 1.6;
-}
-
-/* =========================================
-   PAGINATION
-========================================= */
-
-nav[role="navigation"] a,
-nav[role="navigation"] span {
-    border-radius: 7px;
-    transition: opacity .2s ease;
-}
-
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 768px) {
-
-    .max-w-7xl {
-        padding-left: 14px !important;
-        padding-right: 14px !important;
-    }
-
-    .max-w-7xl > .bg-white:first-child {
-        padding: 20px !important;
-    }
-
-    h3 {
-        font-size: 20px;
-    }
-
-    thead th,
-    tbody td {
-        padding: 14px !important;
-    }
-
-    button[type="submit"],
-    a[href*="combined-pdf"] {
-        text-align: center;
-    }
-
-    tbody td {
-        white-space: nowrap;
-    }
-}
-
-@media (max-width: 480px) {
-
-    h3 {
-        font-size: 18px;
-    }
-
-    .max-w-7xl > .bg-white:first-child {
-        padding: 16px !important;
-    }
-
-    thead th,
-    tbody td {
-        padding: 12px !important;
-        font-size: 12px;
-    }
-}
-
-
-/* Auto Grade All Progress Panel */
-#autoGradeAllProgressPanel {
-    background: rgba(34, 197, 94, 0.07) !important;
-    border: 1px solid rgba(34, 197, 94, 0.25) !important;
-    border-radius: 14px !important;
-}
-
-/* Progress Message */
-#autoGradeAllProgressMessage {
-    color: #d1d5db !important;
-}
-
-/* Percentage */
-#autoGradeAllProgressPercent {
-    color: #86efac !important;
-    font-weight: 800 !important;
-}
-
-/* Progress Track */
-#autoGradeAllProgressPanel .w-full.h-3 {
-    background: #1e293b !important;
-    height: 12px !important;
-    border-radius: 999px !important;
+/* Main table wrapper */
+.py-8 .bg-white.shadow-sm.rounded-lg.overflow-hidden {
+    width: 100% !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 28px rgba(15,23,42,.07) !important;
     overflow: hidden !important;
 }
 
-/* Green Filled Progress Bar */
-#autoGradeAllProgressBar {
-    background: linear-gradient(
-        90deg,
-        #16a34a,
-        #22c55e,
-        #4ade80
-    ) !important;
-
-    height: 100% !important;
-    border-radius: 999px !important;
-    transition: width 0.3s ease-in-out !important;
-    box-shadow: 0 0 10px rgba(34, 197, 94, 0.35);
+/* Table heading section */
+.py-8 .p-6.border-b {
+    padding: 23px 26px !important;
+    background: linear-gradient(135deg,#f8fafc,#eff6ff) !important;
+    border-bottom: 1px solid #e2e8f0 !important;
 }
 
-</style>
-
-
-<style>
-/* ================================================
-   EXAMINATION RESULTS - MOBILE OVERFLOW FIX
-   Desktop remains unchanged
-================================================ */
-
-/* Prevent page-level horizontal overflow */
-html,
-body {
-    overflow-x: hidden;
+.py-8 .p-6.border-b h3 {
+    color: #0f172a !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    letter-spacing: .2px !important;
 }
 
-.py-8,
-.py-8 > .max-w-7xl {
-    min-width: 0;
-    max-width: 100%;
+
+/* Center exam information block */
+.py-8 > div:first-child {
+    text-align: center !important;
 }
 
-/* Allow long content to wrap */
-.py-8 * {
-    min-width: 0;
+.py-8 > div:first-child h1,
+.py-8 > div:first-child h2,
+.py-8 > div:first-child h3,
+.py-8 > div:first-child p {
+    text-align: center !important;
 }
 
-/* ================================================
-   MOBILE PAGE SPACING
-================================================ */
+/* Center exam details and submission information */
+.py-8 > div:first-child .flex {
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+
+/* Desktop action buttons */
+@media (min-width: 768px) {
+
+    .py-8 a,
+    .py-8 button {
+        transition: all 0.25s ease !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.2px !important;
+    }
+
+    .py-8 a:hover,
+    .py-8 button:hover {
+        transform: translateY(-2px) !important;
+        filter: brightness(1.12) !important;
+        box-shadow: 0 6px 18px rgba(0, 180, 255, 0.18) !important;
+    }
+
+    .py-8 a:active,
+    .py-8 button:active {
+        transform: translateY(0) !important;
+    }
+}
+/* Table */
+.py-8 table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    table-layout: auto !important;
+}
+
+/* Table headings */
+.py-8 table thead {
+    background: #f1f5f9 !important;
+}
+
+.py-8 table thead th {
+    padding: 17px 18px !important;
+    color: #64748b !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: .8px !important;
+    white-space: nowrap !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+/* Table cells */
+.py-8 table tbody td {
+    padding: 19px 18px !important;
+    color: #334155 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.6 !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    vertical-align: middle !important;
+}
+
+/* Alternating rows */
+.py-8 table tbody tr:nth-child(even) {
+    background: #f8fafc !important;
+}
+
+/* Hover */
+.py-8 table tbody tr {
+    transition: background .2s ease !important;
+}
+
+.py-8 table tbody tr:hover {
+    background: #eff6ff !important;
+}
+
+/* Examination name */
+.py-8 table tbody td:first-child {
+    color: #0f172a !important;
+    font-weight: 750 !important;
+    min-width: 160px !important;
+}
+
+/* Exam code */
+.py-8 table tbody td:nth-child(3) {
+    color: #2563eb !important;
+    font-weight: 750 !important;
+    letter-spacing: .4px !important;
+}
+
+/* Submission count */
+.py-8 table tbody td:nth-child(4) {
+    color: #0f766e !important;
+    font-weight: 800 !important;
+    font-size: 14px !important;
+}
+
+/* View Results button */
+.py-8 table tbody td:last-child a {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 9px 15px !important;
+    min-height: 38px !important;
+    border-radius: 9px !important;
+    background: #eff6ff !important;
+    color: #2563eb !important;
+    border: 1px solid #bfdbfe !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: all .2s ease !important;
+}
+
+.py-8 table tbody td:last-child a:hover {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #2563eb !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Center table headings and cell content on all screen sizes */
+.py-8 table thead th,
+.py-8 table tbody td {
+    text-align: center !important;
+}
+
+/* Center action links */
+.py-8 table tbody td:last-child > div {
+    justify-content: center !important;
+}
+
+/* Pagination */
+.py-8 .p-4 {
+    padding: 18px 22px !important;
+    background: #ffffff !important;
+    border-top: 1px solid #f1f5f9 !important;
+    overflow-x: auto !important;
+}
+
+/* Empty state */
+.py-8 .bg-white.p-8.rounded-lg.shadow-sm.text-center {
+    padding: 48px 24px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 28px rgba(15,23,42,.05) !important;
+}
+
+.py-8 .bg-white.p-8 h3 {
+    color: #0f172a !important;
+    font-weight: 800 !important;
+}
+
+.py-8 .bg-white.p-8 p {
+    color: #64748b !important;
+    line-height: 1.7 !important;
+}
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+html[data-theme="dark"] .py-8 .bg-white.shadow-sm.rounded-lg.overflow-hidden {
+    background: #0c192b !important;
+    border-color: #263d58 !important;
+    box-shadow: 0 12px 35px rgba(0,0,0,.25) !important;
+}
+
+html[data-theme="dark"] .py-8 .p-6.border-b {
+    background: linear-gradient(135deg,#10243d,#142e4c) !important;
+    border-color: #29415e !important;
+}
+
+html[data-theme="dark"] .py-8 .p-6.border-b h3 {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .py-8 table thead {
+    background: #172b43 !important;
+}
+
+html[data-theme="dark"] .py-8 table thead th {
+    color: #94a3b8 !important;
+    border-color: #29415e !important;
+}
+
+html[data-theme="dark"] .py-8 table tbody td {
+    color: #cbd5e1 !important;
+    border-color: #263b54 !important;
+}
+
+html[data-theme="dark"] .py-8 table tbody tr,
+html[data-theme="dark"] .py-8 table tbody tr:nth-child(even) {
+    background: #0f1e32 !important;
+}
+
+html[data-theme="dark"] .py-8 table tbody tr:hover {
+    background: #1a304a !important;
+}
+
+html[data-theme="dark"] .py-8 table tbody td:first-child {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .py-8 table tbody td:nth-child(3) {
+    color: #67e8f9 !important;
+}
+
+html[data-theme="dark"] .py-8 table tbody td:nth-child(4) {
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .py-8 table tbody td:last-child a {
+    background: rgba(37,99,235,.18) !important;
+    color: #93c5fd !important;
+    border-color: rgba(96,165,250,.3) !important;
+}
+
+html[data-theme="dark"] .py-8 table tbody td:last-child a:hover {
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .py-8 .p-4 {
+    background: #0c192b !important;
+    border-color: #263b54 !important;
+}
+
+html[data-theme="dark"] .py-8 .bg-white.p-8.rounded-lg.shadow-sm.text-center {
+    background: #0f1e32 !important;
+    border-color: #29415e !important;
+}
+
+html[data-theme="dark"] .py-8 .bg-white.p-8 h3 {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .py-8 .bg-white.p-8 p {
+    color: #94a3b8 !important;
+}
+
+/* =====================================================
+   MOBILE - TABLE TO EXAMINATION CARDS
+===================================================== */
 
 @media (max-width: 767px) {
 
     .py-8 {
-        padding-top: 15px !important;
-        padding-bottom: 25px !important;
+        padding: 22px 13px !important;
     }
 
     .py-8 > .max-w-7xl {
-        padding-left: 12px !important;
-        padding-right: 12px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
     }
 
-    /* ============================================
-       EXAM INFORMATION CARD
-    ============================================ */
-
-    .max-w-7xl > .bg-white:first-child {
-        width: 100% !important;
-        padding: 17px !important;
+    /* Main wrapper */
+    .py-8 .bg-white.shadow-sm.rounded-lg.overflow-hidden {
         border-radius: 15px !important;
-        overflow: hidden;
-        box-sizing: border-box;
     }
 
-    .max-w-7xl > .bg-white:first-child h3 {
-        font-size: 19px !important;
-        line-height: 1.4;
-        overflow-wrap: anywhere;
+    /* Section heading */
+    .py-8 .p-6.border-b {
+        padding: 18px !important;
     }
 
-    .max-w-7xl > .bg-white:first-child p {
-        font-size: 13px;
-        overflow-wrap: anywhere;
+    .py-8 .p-6.border-b h3 {
+        font-size: 17px !important;
     }
 
-    /* ============================================
-       AUTO GRADE BUTTON
-    ============================================ */
-
-    #autoGradeAllForm {
-        display: block !important;
-        width: 100% !important;
-        margin-top: 15px !important;
-    }
-
-    #autoGradeAllForm button {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-height: 45px;
-        padding: 12px 15px !important;
-        font-size: 13px !important;
-        box-sizing: border-box;
-        white-space: normal;
-    }
-
-    /* ============================================
-       PROGRESS PANEL
-    ============================================ */
-
-    #autoGradeAllProgressPanel {
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 13px !important;
-        box-sizing: border-box;
-        overflow: hidden;
-    }
-
-    #autoGradeAllProgressPanel .flex {
-        flex-wrap: wrap !important;
-        align-items: flex-start !important;
-        gap: 8px !important;
-    }
-
-    #autoGradeAllProgressMessage {
-        flex: 1 1 150px;
-        min-width: 0;
-        font-size: 12px !important;
-        line-height: 1.6;
-        overflow-wrap: anywhere;
-    }
-
-    #autoGradeAllProgressPercent {
-        flex: 0 0 auto;
-        font-size: 13px;
-    }
-
-    #autoGradeAllProgressPanel .w-full.h-3 {
-        width: 100% !important;
-    }
-
-    /* ============================================
-       DOWNLOAD COMBINED RESULT
-    ============================================ */
-
-    .max-w-7xl > .bg-white:first-child > .mt-5 {
-        width: 100%;
-    }
-
-    .max-w-7xl > .bg-white:first-child a[href*="combined-pdf"] {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        width: 100% !important;
-        max-width: 100%;
-        min-height: 45px;
-        padding: 11px 12px !important;
-        box-sizing: border-box;
-        text-align: center;
-        font-size: 12px;
-        white-space: normal;
-        line-height: 1.5;
-    }
-
-    /* ============================================
-       STUDENT TABLE -> MOBILE CARDS
-    ============================================ */
-
+    /* Remove horizontal scrolling */
     .py-8 .overflow-x-auto {
         overflow-x: visible !important;
-        width: 100% !important;
     }
 
+    /* Hide table headings */
     .py-8 table thead {
         display: none !important;
     }
 
+    /* Transform table into cards */
     .py-8 table,
     .py-8 table tbody {
         display: block !important;
@@ -414,8 +359,7 @@ body {
     }
 
     .py-8 table tbody {
-        padding: 12px;
-        box-sizing: border-box;
+        padding: 11px !important;
     }
 
     .py-8 table tbody tr {
@@ -423,224 +367,615 @@ body {
         flex-direction: column !important;
         width: 100% !important;
         min-width: 0 !important;
-        margin-bottom: 14px;
-        padding: 12px 15px;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
-        box-shadow: 0 3px 12px rgba(15,23,42,.05);
-        box-sizing: border-box;
-        overflow: hidden;
+        padding: 12px 14px !important;
+        margin-bottom: 12px !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 13px !important;
+        background: #ffffff !important;
+        box-shadow: 0 3px 12px rgba(15,23,42,.05) !important;
+        overflow: hidden !important;
     }
 
     .py-8 table tbody tr:last-child {
-        margin-bottom: 0;
+        margin-bottom: 0 !important;
     }
 
-    /* Each information field */
+    /* Individual fields */
     .py-8 table tbody td {
         display: flex !important;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 10px !important;
         width: 100% !important;
         min-width: 0 !important;
         padding: 10px 0 !important;
         border: none !important;
         border-bottom: 1px solid #f1f5f9 !important;
         font-size: 13px !important;
-        line-height: 1.5;
-        text-align: right;
-        white-space: normal !important;
-        overflow-wrap: anywhere;
-        box-sizing: border-box;
+        text-align: right !important;
+        overflow-wrap: anywhere !important;
     }
 
-    /* Automatic labels */
+    /* Automatic field labels */
     .py-8 table tbody td:nth-child(1)::before {
-        content: "STUDENT";
+        content: "EXAMINATION" !important;
     }
 
     .py-8 table tbody td:nth-child(2)::before {
-        content: "ROLL";
+        content: "BATCH" !important;
     }
 
     .py-8 table tbody td:nth-child(3)::before {
-        content: "OBTAINED MARKS";
+        content: "EXAM CODE" !important;
     }
 
     .py-8 table tbody td:nth-child(4)::before {
-        content: "TOTAL MARKS";
+        content: "SUBMISSIONS" !important;
     }
 
     .py-8 table tbody td:nth-child(5)::before {
-        content: "SUBMITTED AT";
+        content: "ACTION" !important;
     }
 
-    .py-8 table tbody td:nth-child(6)::before {
-        content: "ACTIONS";
-    }
-
-    /* Label appearance */
     .py-8 table tbody td::before {
-        flex: 0 0 100px;
-        color: #64748b;
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: .6px;
-        text-align: left;
+        flex: 0 0 85px !important;
+        color: #64748b !important;
+        font-size: 9px !important;
+        font-weight: 800 !important;
+        letter-spacing: .5px !important;
+        text-align: left !important;
     }
 
-    /* Student name */
+    /* Examination name */
     .py-8 table tbody td:first-child {
-        color: #0f172a;
-        font-size: 14px !important;
-        font-weight: 800;
-    }
-
-    /* Marks */
-    .py-8 table tbody td:nth-child(3) {
-        font-weight: 800;
-        color: #0f766e;
-    }
-
-    .py-8 table tbody td:nth-child(4) {
-        font-weight: 700;
-    }
-
-    /* Submission date */
-    .py-8 table tbody td:nth-child(5) {
-        font-size: 11px !important;
-    }
-
-    /* ============================================
-       ACTION LINKS - STACKED AND FULLY VISIBLE
-    ============================================ */
-
-    .py-8 table tbody td:nth-child(6) {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 9px !important;
-        padding-top: 13px !important;
-        padding-bottom: 2px !important;
-        border-bottom: none !important;
-    }
-
-    .py-8 table tbody td:nth-child(6)::before {
-        flex: none;
-        width: 100%;
-        margin-bottom: 2px;
-    }
-
-    .py-8 table tbody td:nth-child(6) > div {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
-        width: 100% !important;
-        max-width: 100% !important;
+        color: #0f172a !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
         min-width: 0 !important;
-        gap: 9px !important;
-        white-space: normal !important;
     }
 
-    .py-8 table tbody td:nth-child(6) a {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-height: 40px;
-        padding: 10px 12px !important;
-        box-sizing: border-box;
+    /* Exam code */
+    .py-8 table tbody td:nth-child(3) {
+        color: #2563eb !important;
+        font-weight: 750 !important;
+    }
+
+    /* Submission count */
+    .py-8 table tbody td:nth-child(4) {
+        color: #0f766e !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+    }
+
+    /* Action */
+    .py-8 table tbody td:last-child {
+        border-bottom: none !important;
+        padding-top: 12px !important;
+        padding-bottom: 2px !important;
+    }
+
+    .py-8 table tbody td:last-child a {
+        padding: 8px 13px !important;
+        min-height: 35px !important;
         font-size: 12px !important;
-        line-height: 1.4;
-        white-space: normal !important;
-        text-align: center;
-        overflow-wrap: anywhere;
+    }
+    
+
+    /* Dark mode mobile cards - dark backgrounds */
+    html[data-theme="dark"] .py-8 table tbody tr,
+    html[data-theme="dark"] .py-8 table tbody tr:nth-child(even) {
+        background: #0f1e32 !important;
+        border-color: #29415e !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,.2) !important;
     }
 
-    /* ============================================
-       MOBILE CARDS - DARK MODE
-       Keep white cards and dark text
-    ============================================ */
-
-    html[data-theme="dark"] .py-8 table tbody tr {
-        background: #ffffff !important;
-        border-color: #e2e8f0 !important;
+    html[data-theme="dark"] .py-8 table tbody tr:hover {
+        background: #1a304a !important;
     }
 
     html[data-theme="dark"] .py-8 table tbody td {
-        color: #334155 !important;
-        border-bottom-color: #e2e8f0 !important;
+        color: #cbd5e1 !important;
+        border-bottom-color: #29415e !important;
     }
 
     html[data-theme="dark"] .py-8 table tbody td::before {
-        color: #64748b !important;
+        color: #94a3b8 !important;
     }
 
     html[data-theme="dark"] .py-8 table tbody td:first-child {
-        color: #0f172a !important;
+        color: #ffffff !important;
     }
 
     html[data-theme="dark"] .py-8 table tbody td:nth-child(3) {
-        color: #0f766e !important;
+        color: #67e8f9 !important;
     }
 
-    html[data-theme="dark"] .py-8 table tbody td:nth-child(6) a {
-        color: #2563eb !important;
+    html[data-theme="dark"] .py-8 table tbody td:nth-child(4) {
+        color: #6ee7b7 !important;
     }
 
-    /* ============================================
-       PAGINATION
-    ============================================ */
+    html[data-theme="dark"] .py-8 table tbody td:last-child a {
+        color: #93c5fd !important;
+        background: rgba(37,99,235,.18) !important;
+        border-color: rgba(96,165,250,.3) !important;
+    }
 
+    /* Pagination */
     .py-8 .p-4 {
         padding: 13px 8px !important;
-        max-width: 100%;
-        overflow-x: auto;
     }
 
-    .py-8 nav[role="navigation"] {
-        max-width: 100%;
-        overflow-x: auto;
+    /* Empty state */
+    .py-8 .bg-white.p-8.rounded-lg.shadow-sm.text-center {
+        padding: 30px 16px !important;
+    }
+
+    .py-8 .bg-white.p-8 p {
+        font-size: 13px !important;
     }
 }
 
-/* ================================================
-   EXTRA SMALL PHONES
-================================================ */
+/* =====================================================
+   EXTRA-SMALL PHONES
+===================================================== */
 
 @media (max-width: 380px) {
 
-    .py-8 > .max-w-7xl {
+    .py-8 {
         padding-left: 9px !important;
         padding-right: 9px !important;
     }
 
-    .max-w-7xl > .bg-white:first-child {
-        padding: 14px !important;
-    }
-
-    .py-8 table tbody {
-        padding: 9px;
-    }
-
     .py-8 table tbody tr {
-        padding: 10px 11px;
+        padding: 10px 11px !important;
     }
 
     .py-8 table tbody td::before {
-        flex-basis: 88px;
-        font-size: 8px;
+        flex-basis: 75px !important;
+        font-size: 9px !important;
     }
 
     .py-8 table tbody td {
-        gap: 7px;
+        gap: 7px !important;
         font-size: 12px !important;
     }
 }
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .py-8 * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+
+
+/* =====================================================
+   PREMIUM GREEN AUTO-GRADING PROGRESS BAR
+===================================================== */
+
+#autoGradeAllProgressPanel {
+    padding: 23px !important;
+    margin-top: 22px !important;
+    border-radius: 17px !important;
+    background: linear-gradient(
+        135deg,
+        #f0fdf4,
+        #ecfdf5,
+        #f0fdfa
+    ) !important;
+    border: 1px solid #bbf7d0 !important;
+    box-shadow: 0 8px 25px rgba(22, 163, 74, 0.10) !important;
+    overflow: hidden !important;
+}
+
+/* Progress message */
+#autoGradeAllProgressMessage {
+    color: #166534 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.6 !important;
+}
+
+/* Percentage */
+#autoGradeAllProgressPercent {
+    color: #15803d !important;
+    font-size: 21px !important;
+    font-weight: 900 !important;
+    min-width: 55px !important;
+    text-align: right !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* Thick progress track */
+#autoGradeAllProgressPanel > div:last-child {
+    width: 100% !important;
+    height: 23px !important;
+    margin-top: 15px !important;
+    border-radius: 50px !important;
+    background: #d1fae5 !important;
+    border: 1px solid #a7f3d0 !important;
+    box-shadow: inset 0 2px 5px rgba(6, 78, 59, 0.13) !important;
+    overflow: hidden !important;
+}
+
+/* Green progress fill */
+#autoGradeAllProgressBar {
+    position: relative !important;
+    display: block !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    border-radius: 50px !important;
+
+    background: linear-gradient(
+        90deg,
+        #15803d,
+        #16a34a,
+        #22c55e,
+        #4ade80
+    ) !important;
+
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.35) !important;
+    overflow: hidden !important;
+    transition: none !important;
+}
+
+/* Subtle moving highlight */
+#autoGradeAllProgressBar::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -40% !important;
+    width: 35% !important;
+    height: 100% !important;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.55),
+        transparent
+    ) !important;
+    transform: skewX(-20deg) !important;
+    animation: greenProgressShine 2s linear infinite !important;
+}
+
+@keyframes greenProgressShine {
+    from { left: -40%; }
+    to { left: 120%; }
+}
+
+/* Dark mode */
+html[data-theme="dark"] #autoGradeAllProgressPanel {
+    background: linear-gradient(
+        135deg,
+        #102b23,
+        #103629,
+        #102b27
+    ) !important;
+    border-color: #166534 !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.25) !important;
+}
+
+html[data-theme="dark"] #autoGradeAllProgressMessage {
+    color: #bbf7d0 !important;
+}
+
+html[data-theme="dark"] #autoGradeAllProgressPercent {
+    color: #4ade80 !important;
+}
+
+html[data-theme="dark"] #autoGradeAllProgressPanel > div:last-child {
+    background: #142b25 !important;
+    border-color: #285b42 !important;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    #autoGradeAllProgressPanel {
+        padding: 17px !important;
+    }
+
+    #autoGradeAllProgressPanel > div:last-child {
+        height: 19px !important;
+    }
+
+    #autoGradeAllProgressPercent {
+        font-size: 19px !important;
+    }
+}
+
+
+/* =====================================================
+   PREMIUM LARGE ACTION BUTTONS
+   AUTO MARK ALL + COMBINED RESULT
+===================================================== */
+
+/* Common button styling */
+#autoGradeAllForm button,
+.py-8 > .max-w-7xl > .bg-white.p-6 a[href*="combined-pdf"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    max-width: 390px !important;
+    min-height: 60px !important;
+
+    padding: 17px 30px !important;
+    border-radius: 14px !important;
+
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    letter-spacing: .5px !important;
+    text-align: center !important;
+    text-decoration: none !important;
+
+    border: 1px solid rgba(255,255,255,.2) !important;
+
+    cursor: pointer !important;
+    transition: all .25s ease !important;
+}
+
+/* AUTO MARK ALL - PREMIUM PURPLE */
+#autoGradeAllForm button {
+    background: linear-gradient(
+        135deg,
+        #9333ea,
+        #7c3aed,
+        #5b21b6
+    ) !important;
+
+    box-shadow:
+        0 7px 22px rgba(124,58,237,.35),
+        inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+
+/* DOWNLOAD COMBINED RESULT - PREMIUM BLUE */
+.py-8 > .max-w-7xl > .bg-white.p-6 a[href*="combined-pdf"] {
+    background: linear-gradient(
+        135deg,
+        #0ea5e9,
+        #087cff,
+        #0752c7
+    ) !important;
+
+    box-shadow:
+        0 7px 22px rgba(0,120,255,.3),
+        inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+
+/* Hover effects */
+@media (hover: hover) {
+
+    #autoGradeAllForm button:hover:not(:disabled) {
+        transform: translateY(-3px) !important;
+        filter: brightness(1.15) !important;
+
+        box-shadow:
+            0 12px 30px rgba(124,58,237,.45) !important;
+    }
+
+    .py-8 > .max-w-7xl > .bg-white.p-6 a[href*="combined-pdf"]:hover {
+        transform: translateY(-3px) !important;
+        filter: brightness(1.15) !important;
+
+        box-shadow:
+            0 12px 30px rgba(0,120,255,.4) !important;
+    }
+}
+
+/* Disabled grading button */
+#autoGradeAllForm button:disabled {
+    opacity: .75 !important;
+    cursor: wait !important;
+    transform: none !important;
+}
+
+/* Mobile layout */
+@media (max-width: 767px) {
+
+    #autoGradeAllForm {
+        display: block !important;
+        width: 100% !important;
+        margin-top: 15px !important;
+    }
+
+    #autoGradeAllForm button,
+    .py-8 > .max-w-7xl > .bg-white.p-6 a[href*="combined-pdf"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 58px !important;
+
+        padding: 15px 18px !important;
+        font-size: 15px !important;
+        border-radius: 13px !important;
+    }
+
+    .py-8 > .max-w-7xl > .bg-white.p-6 > .mt-5 {
+        width: 100% !important;
+    }
+}
+
+/* Dark theme button refinement */
+html[data-theme="dark"] #autoGradeAllForm button {
+    border-color: rgba(192,132,252,.4) !important;
+}
+
+html[data-theme="dark"] .py-8 > .max-w-7xl > .bg-white.p-6 a[href*="combined-pdf"] {
+    border-color: rgba(125,211,252,.4) !important;
+}
+
+
+
+/* =====================================================
+   MOBILE - EXTRA LARGE ACTION BUTTONS
+===================================================== */
+
+@media (max-width: 767px) {
+
+    /* Auto Mark All form */
+    #autoGradeAllForm {
+        display: block !important;
+        width: 100% !important;
+        margin: 18px 0 22px !important;
+    }
+
+    /* Both buttons */
+    #autoGradeAllForm button,
+    .py-8 > .max-w-7xl > .bg-white.p-6 a[href*="combined-pdf"] {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+
+        min-height: 66px !important;
+        padding: 18px 16px !important;
+
+        justify-content: center !important;
+        align-items: center !important;
+
+        font-size: 16px !important;
+        font-weight: 900 !important;
+        letter-spacing: .6px !important;
+
+        border-radius: 15px !important;
+        text-align: center !important;
+    }
+
+    /* Purple Auto Mark button */
+    #autoGradeAllForm button {
+        background: linear-gradient(
+            135deg,
+            #a855f7,
+            #7c3aed,
+            #5b21b6
+        ) !important;
+
+        box-shadow:
+            0 7px 22px rgba(124,58,237,.35),
+            inset 0 1px 0 rgba(255,255,255,.2) !important;
+    }
+
+    /* Blue Download button */
+    .py-8 > .max-w-7xl > .bg-white.p-6 a[href*="combined-pdf"] {
+        background: linear-gradient(
+            135deg,
+            #38bdf8,
+            #087cff,
+            #0752c7
+        ) !important;
+
+        box-shadow:
+            0 7px 22px rgba(0,120,255,.35),
+            inset 0 1px 0 rgba(255,255,255,.2) !important;
+    }
+
+    /* Touch feedback */
+    #autoGradeAllForm button:active,
+    .py-8 > .max-w-7xl > .bg-white.p-6 a[href*="combined-pdf"]:active {
+        transform: scale(.98) !important;
+        filter: brightness(1.12) !important;
+    }
+
+    /* Space around download section */
+    .py-8 > .max-w-7xl > .bg-white.p-6 > .mt-5 {
+        width: 100% !important;
+        margin-top: 22px !important;
+    }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+
+    #autoGradeAllForm button,
+    .py-8 > .max-w-7xl > .bg-white.p-6 a[href*="combined-pdf"] {
+        min-height: 62px !important;
+        font-size: 14px !important;
+        padding: 15px 10px !important;
+    }
+}
+
+
+
+/* =====================================================
+   MOBILE - BACK TO RESULTS DASHBOARD BUTTON
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .py-8 > .max-w-7xl > .mt-6 a {
+        display: flex !important;
+        width: 100% !important;
+        min-height: 58px !important;
+
+        justify-content: center !important;
+        align-items: center !important;
+
+        padding: 15px 16px !important;
+
+        background: linear-gradient(
+            135deg,
+            #164e91,
+            #087cff,
+            #0752c7
+        ) !important;
+
+        color: #ffffff !important;
+        border: 1px solid rgba(125,211,252,.4) !important;
+        border-radius: 14px !important;
+
+        font-size: 14px !important;
+        font-weight: 900 !important;
+        letter-spacing: .4px !important;
+
+        text-align: center !important;
+        text-decoration: none !important;
+
+        box-shadow:
+            0 7px 20px rgba(0,120,255,.25),
+            inset 0 1px 0 rgba(255,255,255,.15) !important;
+
+        transition: all .2s ease !important;
+    }
+
+    .py-8 > .max-w-7xl > .mt-6 a:active {
+        transform: scale(.98) !important;
+        filter: brightness(1.15) !important;
+    }
+}
+
+/* Desktop refinement */
+@media (min-width: 768px) {
+
+    .py-8 > .max-w-7xl > .mt-6 a {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        min-height: 46px !important;
+        padding: 11px 20px !important;
+
+        background: linear-gradient(
+            135deg,
+            #164e91,
+            #087cff
+        ) !important;
+
+        color: #ffffff !important;
+        border-radius: 11px !important;
+        font-weight: 800 !important;
+        text-decoration: none !important;
+
+        box-shadow: 0 5px 16px rgba(0,120,255,.2) !important;
+    }
+}
+
+
+
 </style>
+
 
 
 
@@ -717,7 +1052,7 @@ body {
     </button>
 </form>
 
-<br>
+
 <br>
 
 <div id="autoGradeAllProgressPanel"
@@ -758,7 +1093,7 @@ body {
 </div>
 
 <br>
-<br>
+
 
 
                 <div class="mt-5">
@@ -799,12 +1134,12 @@ body {
                                     </th>
 
                                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                                        Obtained Marks
+                                        Obtained Marks (in {{ number_format($submissions->first()->total_marks ?? 0, 0) }})
                                     </th>
 
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                                    <!-- <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                                         Total Marks
-                                    </th>
+                                    </th> -->
 
                                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                                         Submitted At
@@ -819,7 +1154,7 @@ body {
                                 </tr>
                             </thead>
 
-                            <tbody class="bg-white divide-y divide-gray-200">
+                            <tbody id="examResultsTableBody" class="bg-white divide-y divide-gray-200">
 
                                 @foreach($submissions as $submission)
 
@@ -837,9 +1172,9 @@ body {
                                             {{ number_format($submission->obtained_marks, 2) }}
                                         </td>
 
-                                        <td class="px-6 py-4">
+                                        <!-- <td class="px-6 py-4">
                                             {{ number_format($submission->total_marks, 2) }}
-                                        </td>
+                                        </td> -->
 
                                         <td class="px-6 py-4">
                                             {{ $submission->submitted_at }}
@@ -991,7 +1326,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         button.disabled = true;
-        button.textContent = 'Grading All Students...';
+        button.textContent = 'Marking All Students...';
 
         panel.classList.remove('hidden');
 
@@ -1080,4 +1415,201 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const form = document.getElementById('autoGradeAllForm');
+    const panel = document.getElementById('autoGradeAllProgressPanel');
+    const bar = document.getElementById('autoGradeAllProgressBar');
+    const percent = document.getElementById('autoGradeAllProgressPercent');
+    const message = document.getElementById('autoGradeAllProgressMessage');
+
+    if (!form || !panel || !bar || !percent || !message) return;
+
+    const button = form.querySelector('button[type="submit"]');
+
+    async function refreshResultsTable() {
+        try {
+            const response = await fetch(window.location.href, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'text/html',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                cache: 'no-store'
+            });
+
+            if (!response.ok) return false;
+
+            const html = await response.text();
+            const parser = new DOMParser();
+            const latestPage = parser.parseFromString(html, 'text/html');
+
+            const latestBody = latestPage.querySelector('#examResultsTableBody');
+            const currentBody = document.getElementById('examResultsTableBody');
+
+            if (!latestBody || !currentBody) return false;
+
+            currentBody.innerHTML = latestBody.innerHTML;
+
+            return true;
+
+        } catch (error) {
+            console.error('Could not refresh examination results:', error);
+            return false;
+        }
+    }
+
+    async function readStream(response, onEvent) {
+
+        if (!response.ok) {
+            let errorMessage = 'Auto Grade All failed.';
+
+            try {
+                const data = await response.json();
+                errorMessage = data.message || errorMessage;
+            } catch (e) {}
+
+            throw new Error(errorMessage);
+        }
+
+        if (!response.body) {
+            throw new Error('Your browser does not support streamed responses.');
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+            const { value, done } = await reader.read();
+
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+
+            for (const line of lines) {
+                if (line.trim()) {
+                    await onEvent(JSON.parse(line));
+                }
+            }
+        }
+
+        if (buffer.trim()) {
+            await onEvent(JSON.parse(buffer));
+        }
+    }
+
+    form.addEventListener('submit', async function (event) {
+
+        event.preventDefault();
+
+        if (button.disabled) return;
+
+        button.disabled = true;
+        button.textContent = 'Grading All Students...';
+
+        panel.classList.remove('hidden');
+
+        bar.style.width = '0%';
+        percent.textContent = '0%';
+        message.textContent = 'Starting local Python model...';
+        message.style.color = '';
+
+        let completed = false;
+
+        try {
+            const csrfToken = form.querySelector(
+                'input[name="_token"]'
+            ).value;
+
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/x-ndjson',
+                    'X-CSRF-TOKEN': csrfToken
+                }
+            });
+
+            await readStream(response, async function (data) {
+
+                if (data.type === 'fallback') {
+                    bar.style.width = '0%';
+                    percent.textContent = '0%';
+                    message.textContent = data.message;
+                }
+
+                if (data.type === 'progress') {
+                    const value = Math.max(
+                        0,
+                        Math.min(100, Number(data.percent) || 0)
+                    );
+
+                    bar.style.width = value + '%';
+                    percent.textContent = Math.round(value) + '%';
+                    message.textContent = data.message || 'Grading...';
+                }
+
+                if (data.type === 'error') {
+                    throw new Error(data.message);
+                }
+
+                if (data.type === 'complete') {
+
+                    completed = true;
+
+                    bar.style.width = '100%';
+                    percent.textContent = '100%';
+
+                    message.textContent =
+                        'Grading completed. Updating the results table...';
+
+                    const refreshed = await refreshResultsTable();
+
+                    if (refreshed) {
+                        message.textContent =
+                            (data.message || 'Grading completed.') +
+                            ' ' +
+                            data.processed_students +
+                            ' students and ' +
+                            data.processed_answers +
+                            ' answers processed. Results updated without reloading.';
+                    } else {
+                        message.textContent =
+                            'Grading completed successfully, but the table could not be refreshed. Please refresh the page manually.';
+                    }
+
+                    message.style.color = '#16a34a';
+                }
+            });
+
+            if (!completed) {
+                throw new Error(
+                    'The grading process ended without a final result.'
+                );
+            }
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            message.style.color = '#f87171';
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = 'Auto Mark All';
+
+        }
+
+    });
+
+});
+</script>
+
+
 </x-app2-layout>

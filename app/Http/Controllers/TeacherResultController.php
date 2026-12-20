@@ -321,7 +321,7 @@ $process = new Process(
                             'percent' => (int) round(
                                 ($completed / max(1, $total)) * 100
                             ),
-                            'message' => 'Python is grading answers...',
+                            'message' => 'Python is marking answers...',
                         ]);
                     }
 
@@ -512,7 +512,7 @@ $process = new Process(
                 'used_fallback' => $usedFallback,
                 'message' => $usedFallback
                     ? 'Grading completed using PHP fallback.'
-                    : 'Python semantic grading completed successfully.',
+                    : 'Python grading completed successfully.',
                 'redirect_url' => route(
                     'exams.results',
                     request()->route('examId')
@@ -527,7 +527,7 @@ $process = new Process(
                 'used_fallback' => $usedFallback,
                 'message' => $usedFallback
                     ? 'Suggestions generated using PHP fallback.'
-                    : 'Python semantic grading completed successfully.',
+                    : 'Python grading completed successfully.',
             ]);
         }
 
