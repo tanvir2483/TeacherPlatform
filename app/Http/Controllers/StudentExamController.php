@@ -357,7 +357,7 @@ class StudentExamController extends Controller
             }
 
 
-            // Create submission.
+            
             // No Python calculations are performed here.
 
             $submission = Submission::create([

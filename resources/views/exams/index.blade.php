@@ -159,7 +159,7 @@
                 </div>
 <br>
 
-                <!-- CREATE EXAM BUTTON -->
+                <!-- ADD EXAM BUTTON -->
                 <a href="{{ route('exams.create') }}"
                    style="
                         display: inline-flex;
@@ -450,7 +450,7 @@ border: 1px solid rgba(239,68,68,0.30);
                         margin-top: 12px;
                         font-size: 14px;
                     ">
-                        Create your first examination to get started.
+                        Add your first examination to get started.
                     </p>
 
                     <a href="{{ route('exams.create') }}"
@@ -465,7 +465,7 @@ border: 1px solid rgba(239,68,68,0.30);
                             font-size: 14px;
                             text-decoration: none;
                        ">
-                        + Create Examination
+                         Add Examination
                     </a>
 
                 </div>
@@ -676,7 +676,7 @@ border: 1px solid rgba(239,68,68,0.30);
     font-size: 14px;
 }
 
-/* Create examination button */
+/* make examination button */
 .me-page a[href*="exams.create"] {
     white-space: nowrap;
 }
