@@ -396,26 +396,29 @@ html[data-theme="dark"] .py-8 .bg-white.p-8 p {
         overflow-wrap: anywhere !important;
     }
 
-    /* Automatic field labels */
-    .py-8 table tbody td:nth-child(1)::before {
-        content: "EXAMINATION" !important;
-    }
+  /* =====================================================
+   MOBILE FIELD LABELS - STUDENT EXAMINATION RESULTS
+===================================================== */
 
-    .py-8 table tbody td:nth-child(2)::before {
-        content: "BATCH" !important;
-    }
+.py-8 table tbody td:nth-child(1)::before {
+    content: "STUDENT" !important;
+}
 
-    .py-8 table tbody td:nth-child(3)::before {
-        content: "EXAM CODE" !important;
-    }
+.py-8 table tbody td:nth-child(2)::before {
+    content: "ROLL" !important;
+}
 
-    .py-8 table tbody td:nth-child(4)::before {
-        content: "SUBMISSIONS" !important;
-    }
+.py-8 table tbody td:nth-child(3)::before {
+    content: "MARKS" !important;
+}
 
-    .py-8 table tbody td:nth-child(5)::before {
-        content: "ACTION" !important;
-    }
+.py-8 table tbody td:nth-child(4)::before {
+    content: "SUBMITTED AT" !important;
+}
+
+.py-8 table tbody td:nth-child(5)::before {
+    content: "ACTION" !important;
+}
 
     .py-8 table tbody td::before {
         flex: 0 0 85px !important;
